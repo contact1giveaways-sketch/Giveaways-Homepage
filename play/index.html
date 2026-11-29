@@ -855,12 +855,23 @@ function renderChip(){
 }
 
 /* ═══ COMPETIȚII ═══════════════════════════════════════════════ */
+
+/* Supabase dă maxim 1.000 de rânduri pe cerere: luăm totul, pagină cu pagină */
+async function fetchAll(make){
+  let out = [];
+  for(let from = 0; ; from += 1000){
+    const { data, error } = await make().range(from, from + 999);
+    if(error) return { data: out.length ? out : null, error };
+    out = out.concat(data || []);
+    if(!data || data.length < 1000) return { data: out, error: null };
+  }
+}
 /* Doar coloanele publice. Totalul de bilete nu se mai citește public. */
 const COMP_COLS = 'id,name,status,access,raffall_link,closes_at,created_at';
 async function loadComps(){
   const [c, p] = await Promise.all([
     sb.from('instant_competitions').select(COMP_COLS).in('status', ['active','paused']).order('created_at', { ascending:false }),
-    sb.from('instant_prizes').select('competition_id,won_by')
+    fetchAll(() => sb.from('instant_prizes').select('competition_id,won_by').order('id'))
   ]);
   if(c.error){ $('comp-list').innerHTML = `<div class="empty">${errText(c.error)}</div>`; return; }
   comps = c.data;
@@ -1199,8 +1210,8 @@ async function renderPrizes(){
   const id = parseInt($('pr-comp').value);
   if(!id){ $('pr-list').innerHTML = '<div class="empty">No competitions yet.</div>'; $('pr-stats').innerHTML = ''; return; }
   const [p, d] = await Promise.all([
-    sb.from('instant_prizes').select('id,ticket,kind,amount,label,won_by,won_at').eq('competition_id', id).order('amount', { ascending:false }),
-    sb.from('instant_draws').select('username,prize_id').eq('competition_id', id).not('prize_id', 'is', null)
+    fetchAll(() => sb.from('instant_prizes').select('id,ticket,kind,amount,label,won_by,won_at').eq('competition_id', id).order('amount', { ascending:false }).order('id')),
+    fetchAll(() => sb.from('instant_draws').select('username,prize_id').eq('competition_id', id).not('prize_id', 'is', null).order('id'))
   ]);
   if(p.error) return $('pr-list').innerHTML = `<div class="empty">${errText(p.error)}</div>`;
   const who = Object.fromEntries((d.data || []).map(x => [x.prize_id, x.username]));
