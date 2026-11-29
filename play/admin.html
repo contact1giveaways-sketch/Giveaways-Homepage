@@ -553,6 +553,17 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const nkey = s => String(s ?? '').trim().replace(/^@+/, '').trim().toLowerCase();
 
+/* Supabase dă maxim 1.000 de rânduri pe cerere: luăm totul, pagină cu pagină */
+async function fetchAll(make){
+  let out = [];
+  for(let from = 0; ; from += 1000){
+    const { data, error } = await make().range(from, from + 999);
+    if(error) return { data: out.length ? out : null, error };
+    out = out.concat(data || []);
+    if(!data || data.length < 1000) return { data: out, error: null };
+  }
+}
+
 let comps = [], prizes = [], players = [];
 let genPlan = null;
 
@@ -648,7 +659,7 @@ async function loadComps(){
   comps = data || [];
 }
 async function loadPrizeSummary(){
-  const { data, error } = await sb.from('instant_prizes').select('id,competition_id,ticket,kind,amount,label,won_by,won_at').order('ticket');
+  const { data, error } = await fetchAll(() => sb.from('instant_prizes').select('id,competition_id,ticket,kind,amount,label,won_by,won_at').order('ticket').order('id'));
   if(error) return flash('error', errMsg(error));
   prizes = data;
 }
@@ -1025,7 +1036,7 @@ async function runGenerator(){
   if(!confirm(`Adaug ${amounts.length} premii în „${comp.name}”?`)) return;
   // bilete libere, alese aleatoriu (fără premiu deja pus)
   const { taken } = freeTickets(comp);
-  const { data: drawn } = await sb.from('instant_draws').select('ticket').eq('competition_id', comp.id);
+  const { data: drawn } = await fetchAll(() => sb.from('instant_draws').select('ticket').eq('competition_id', comp.id).order('id'));
   (drawn || []).forEach(d => taken.add(d.ticket));
   const pool = [];
   for(let t = 1; t <= max; t++) if(!taken.has(t)) pool.push(t);
@@ -1178,7 +1189,7 @@ async function saveBuyers(mode){
   let rows, added = 0, raised = 0, changed = [];
   if(mode === 'replace'){
     if(!confirm(`Înlocuiești toată lista din „${comp.name}” cu ${list.length} participanți?`)) return;
-    const { data: before } = await sb.from('instant_eligibility').select('username,spins').eq('competition_id', comp.id);
+    const { data: before } = await fetchAll(() => sb.from('instant_eligibility').select('username,spins').eq('competition_id', comp.id).order('username'));
     const prev = Object.fromEntries((before || []).map(r => [r.username, r.spins]));
     const { error } = await sb.from('instant_eligibility').delete().eq('competition_id', comp.id);
     if(error) return flash('error', errMsg(error));
@@ -1188,7 +1199,7 @@ async function saveBuyers(mode){
   } else {
     // Actualizare: adaugă oamenii noi și crește spin-urile dacă au cumpărat mai mult.
     // Nu adună peste ce era — poți lipi zilnic toată lista fără să dublezi spin-uri.
-    const { data: cur, error } = await sb.from('instant_eligibility').select('username,spins').eq('competition_id', comp.id);
+    const { data: cur, error } = await fetchAll(() => sb.from('instant_eligibility').select('username,spins').eq('competition_id', comp.id).order('username'));
     if(error) return flash('error', errMsg(error));
     const existing = Object.fromEntries((cur || []).map(r => [r.username, r.spins]));
     rows = [];
@@ -1263,8 +1274,8 @@ async function renderBuyers(){
     ? '<span style="color:var(--orange)">Competiția asta e deschisă: oricine joacă gratuit, lista nu contează.</span>'
     : 'Doar username-urile de aici primesc spin-uri gratuite în competiția asta.';
   const [{ data: list, error }, { data: draws }] = await Promise.all([
-    sb.from('instant_eligibility').select('username,spins').eq('competition_id', comp.id).order('username'),
-    sb.from('instant_draws').select('username,paid_with').eq('competition_id', comp.id).eq('paid_with','free')
+    fetchAll(() => sb.from('instant_eligibility').select('username,spins').eq('competition_id', comp.id).order('username')),
+    fetchAll(() => sb.from('instant_draws').select('username,paid_with').eq('competition_id', comp.id).eq('paid_with','free').order('id'))
   ]);
   if(error) return flash('error', errMsg(error));
   if(!list.length){ $('b-list').innerHTML = '<div class="empty">Lista e goală.</div>'; return; }
