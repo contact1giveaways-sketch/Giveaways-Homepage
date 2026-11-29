@@ -157,6 +157,7 @@ tr:last-child td{border-bottom:none}
       <button class="tab"        data-tab="players" onclick="showTab('players')">👤 Jucători</button>
       <button class="tab"        data-tab="draws"   onclick="showTab('draws')">📋 Extrageri</button>
       <button class="tab"        data-tab="wheel"   onclick="showTab('wheel')">🎡 Roata</button>
+      <button class="tab"        data-tab="email"   onclick="showTab('email')">✉️ Email</button>
     </div>
 
     <!-- ─────────── COMPETIȚII ─────────── -->
@@ -471,6 +472,74 @@ tr:last-child td{border-bottom:none}
         </div>
       </div>
     </section>
+
+    <!-- ─────────── EMAIL ─────────── -->
+    <section class="section" id="sec-email">
+      <div class="card">
+        <div class="card-title">✉️ Email — limita Resend</div>
+        <div class="stats" id="em-stats"></div>
+        <div id="em-limit-note" class="note"></div>
+        <details style="margin-top:12px">
+          <summary style="cursor:pointer;font-size:13px;font-weight:700">⚙️ Limite (schimbă-le doar dacă treci pe alt plan Resend)</summary>
+          <div class="grid-3">
+            <div><label for="em-daily">Maxim pe zi</label><input type="number" id="em-daily" min="1"></div>
+            <div><label for="em-monthly">Maxim pe lună</label><input type="number" id="em-monthly" min="1"></div>
+            <div><label for="em-reserve">Rezervă/zi pentru emailurile automate</label><input type="number" id="em-reserve" min="0"></div>
+          </div>
+          <div class="note">Rezerva rămâne liberă pentru emailurile de la roată și competiții („your spins are ready”). Campaniile folosesc doar restul. Planul gratuit Resend: 100 pe zi, 3.000 pe lună. Ziua se resetează la miezul nopții UTC (02:00 ora României).</div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="saveEmailSettings()">💾 Salvează limitele</button>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📝 Ciorne</div>
+        <div class="note" style="margin-bottom:10px">Scrii o dată, refolosești de câte ori vrei. La trimitere se face o copie, deci poți modifica ciorna după, fără să schimbi ce a plecat.</div>
+        <div id="em-drafts"></div>
+        <button class="btn btn-ghost btn-full" onclick="newDraft()">＋ Ciornă nouă</button>
+      </div>
+
+      <div class="card" id="em-editor" style="display:none">
+        <div class="card-title" id="em-ed-title">Ciornă</div>
+        <div id="em-alert" class="alert"></div>
+        <label for="em-name">Nume intern (îl vezi doar tu)</label>
+        <input type="text" id="em-name" maxlength="80" placeholder="ex. Anunț competiție nouă" oninput="emDirty()">
+        <label for="em-subject">Subiect</label>
+        <input type="text" id="em-subject" maxlength="150" placeholder="ex. 🎉 New instant prizes are live" oninput="emDirty()">
+        <label for="em-heading">Titlu mare în email (opțional)</label>
+        <input type="text" id="em-heading" maxlength="120" placeholder="ex. £5,000 in instant prizes" oninput="emDirty()">
+        <label for="em-body">Text</label>
+        <textarea id="em-body" rows="8" maxlength="5000" style="font-family:inherit;font-size:14px" placeholder="Write in English. Leave an empty line between paragraphs." oninput="emDirty()"></textarea>
+        <div class="note">Linie goală = paragraf nou · <b>**text**</b> = îngroșat · <b>{name}</b> = numele jucătorului. Emailul începe singur cu „Hi {name},” și are la final linkul de dezabonare.</div>
+        <div class="grid-2">
+          <div><label for="em-btext">Text buton (opțional)</label><input type="text" id="em-btext" maxlength="40" placeholder="ex. Play now" oninput="emDirty()"></div>
+          <div><label for="em-burl">Link buton (https://…)</label><input type="url" id="em-burl" maxlength="500" placeholder="https://giveawayscommunity.com/play/" oninput="emDirty()"></div>
+        </div>
+        <div class="preview-list" id="em-links"></div>
+        <label for="em-aud">Destinatari</label>
+        <select id="em-aud" onchange="emDirty()"></select>
+        <div class="note" id="em-aud-note"></div>
+
+        <div class="sub-head">👁️ Previzualizare</div>
+        <iframe id="em-preview" title="Previzualizare email" style="width:100%;height:520px;border:1px solid var(--border);border-radius:12px;background:#f7f4ed"></iframe>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" onclick="saveDraft()">💾 Salvează ciorna</button>
+          <button class="btn btn-ghost" onclick="testDraft()">🧪 Trimite-mi un test</button>
+        </div>
+        <div class="sub-head">📤 Trimite</div>
+        <div class="grid-2">
+          <div><label for="em-at">Programează (ora României)</label><input type="datetime-local" id="em-at" oninput="syncEmailAt()"></div>
+          <div><label>&nbsp;</label><button class="btn btn-ghost" style="width:100%" onclick="scheduleDraft(true)">⏰ Programează</button></div>
+        </div>
+        <div class="note" id="em-at-note"></div>
+        <button class="btn btn-gold btn-full" onclick="scheduleDraft(false)">📤 Trimite acum</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📜 Istoric trimiteri</div>
+        <div id="em-history"></div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -568,6 +637,7 @@ function showTab(name){
   if(name === 'players') loadPlayers();
   if(name === 'draws')   renderDraws();
   if(name === 'wheel')   { renderWheelAdmin(); resetSegForm(); }
+  if(name === 'email')   loadEmail();
 }
 
 /* ═══ ÎNCĂRCARE ════════════════════════════════════════════════ */
@@ -1832,6 +1902,263 @@ async function deliverWheelPrize(id){
   if(error) return flash('error', errMsg(error));
   renderWheelAdmin();
 }
+
+/* ═══ EMAIL — campanii cu ciorne (funcția send-campaign) ═══════ */
+let emDrafts = [], emSends = [], emOv = null, emCur = null, emIsDirty = false;
+const AUD = { all:'Toți cu email alerts', verified:'Doar verificații', buyers:'Doar cumpărătorii Raffall' };
+const SEND_ST = { scheduled:['Programată','pill-open'], sending:['Se trimite','pill-paused'], sent:['Trimisă','pill-active'], cancelled:['Anulată','pill-closed'] };
+const EM_LINKS = [['/play/','Play'],['/play/?tab=wheel','Daily Wheel'],['/play/?tab=gold','Gold Wheel'],['/','Site']];
+Object.assign(ERRORS, {
+  empty_email: 'Scrie subiectul și textul înainte să trimiți.',
+  bad_url: 'Linkul butonului trebuie să înceapă cu https://',
+  past_time: 'Ora aleasă a trecut deja.',
+  no_campaign: 'Ciorna nu mai există.',
+  bad_reserve: 'Rezerva trebuie să fie mai mică decât limita pe zi.'
+});
+
+async function invokeCampaign(body){
+  const { data, error } = await sb.functions.invoke('send-campaign', { body });
+  if(error){
+    let msg = error.message || 'Eroare';
+    try{ const j = await error.context.json(); if(j && j.error) msg = j.error; }catch(e){}
+    if(/Failed to send a request|404|not found/i.test(msg)) msg = 'Funcția send-campaign nu există încă în Supabase.';
+    throw new Error(msg);
+  }
+  return data;
+}
+
+async function loadEmail(){
+  const [ov, dr, se] = await Promise.all([
+    sb.rpc('admin_email_overview'),
+    sb.from('email_campaigns').select('*').order('updated_at', { ascending:false }),
+    sb.from('email_sends').select('id,campaign_id,name,subject,audience,status,scheduled_at,started_at,finished_at,total,sent,failed,skipped,last_error').order('scheduled_at', { ascending:false }).limit(50)
+  ]);
+  if(ov.error){
+    $('em-stats').innerHTML = '';
+    $('em-limit-note').innerHTML = /admin_email_overview|does not exist|schema cache/i.test(ov.error.message)
+      ? '⚠️ Rulează întâi <b>supabase-email-campanii.sql</b> în Supabase.' : errMsg(ov.error);
+    return;
+  }
+  emOv = ov.data; emDrafts = dr.data || []; emSends = se.data || [];
+  renderEmail();
+}
+
+function renderEmail(){
+  const o = emOv; if(!o) return;
+  const campLimit = o.daily_limit - o.daily_reserve;
+  $('em-stats').innerHTML = `
+    <div class="stat"><b>${o.used_today} / ${o.daily_limit}</b><span>Folosite azi (campanii + teste)</span></div>
+    <div class="stat"><b>${o.left_today}</b><span>Mai pot pleca azi la campanii</span></div>
+    <div class="stat"><b>${o.used_month} / ${o.monthly_limit}</b><span>Luna asta</span></div>
+    <div class="stat"><b>${o.queued}</b><span>În coadă (pleacă singuri)</span></div>`;
+  const reset = new Date(o.next_reset).toLocaleTimeString('ro-RO', { hour:'2-digit', minute:'2-digit' });
+  $('em-limit-note').innerHTML = `Campaniile pot folosi maxim <b>${campLimit}</b> pe zi (${o.daily_reserve} rămân pentru emailurile automate). Ce nu încape azi pleacă singur după ${reset} (ora României).`
+    + (o.cron_ok ? '' : ' <br>⚠️ Jobul cron „email-campaigns” lipsește: programările și coada nu vor pleca singure. Rulează din nou SQL-ul.')
+    + ` <br>Notă: emailurile automate de la roată nu se numără aici, de aceea există rezerva.`;
+  $('em-daily').value = o.daily_limit; $('em-monthly').value = o.monthly_limit; $('em-reserve').value = o.daily_reserve;
+
+  const cnt = { all:o.count_all, verified:o.count_verified, buyers:o.count_buyers };
+  const sel = $('em-aud'), keep = sel.value;
+  sel.innerHTML = Object.keys(AUD).map(k => `<option value="${k}">${AUD[k]} — ${cnt[k]} adrese</option>`).join('');
+  if(keep) sel.value = keep;
+
+  $('em-drafts').innerHTML = emDrafts.length ? emDrafts.map(d => `
+    <div class="row${emCur && emCur.id === d.id ? ' editing' : ''}">
+      <div class="row-main">
+        <div class="row-name">${esc(d.name || 'Fără nume')}</div>
+        <div class="row-sub">${esc(d.subject || '— fără subiect —')}<br>${AUD[d.audience]} · ${d.times_sent ? `trimisă de ${d.times_sent} ori, ultima ${fmtDate(d.last_sent_at)}` : 'netrimisă încă'}</div>
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-ghost btn-sm" data-id="${d.id}" onclick="openDraft(+this.dataset.id)">✏️ Deschide</button>
+        <button class="btn btn-ghost btn-sm" data-id="${d.id}" onclick="duplicateDraft(+this.dataset.id)">📄 Duplică</button>
+        <button class="btn btn-danger btn-sm" data-id="${d.id}" onclick="deleteDraft(+this.dataset.id)">🗑️</button>
+      </div>
+    </div>`).join('') : '<div class="empty">Nicio ciornă încă. Apasă „＋ Ciornă nouă”.</div>';
+
+  $('em-history').innerHTML = emSends.length ? `<div class="table-wrap"><table><thead><tr><th>Când</th><th>Subiect</th><th>Destinatari</th><th>Status</th><th>Trimise</th><th></th></tr></thead><tbody>` +
+    emSends.map(s => {
+      const st = SEND_ST[s.status] || [s.status, 'pill-draft'];
+      const extra = [s.failed ? `${s.failed} eșuate` : '', s.skipped ? `${s.skipped} sărite` : ''].filter(Boolean).join(', ');
+      const prog = s.status === 'scheduled' ? '—' : `${s.sent} / ${s.total}${extra ? ` <span style="color:var(--muted)">(${extra})</span>` : ''}`;
+      const err = s.last_error ? ` title="${esc(s.last_error)}"` : '';
+      return `<tr><td>${fmtDate(s.scheduled_at)}</td><td style="white-space:normal;min-width:180px">${esc(s.subject)}</td><td>${AUD[s.audience]}</td>
+        <td><span class="pill ${st[1]}"${err}>${st[0]}${s.last_error ? ' ⚠️' : ''}</span></td><td>${prog}</td>
+        <td>${s.status === 'scheduled' || s.status === 'sending' ? `<button class="btn btn-danger btn-sm" data-id="${s.id}" onclick="cancelSend(+this.dataset.id)">${s.status === 'scheduled' ? 'Anulează' : 'Oprește'}</button>` : ''}</td></tr>`;
+    }).join('') + '</tbody></table></div>' : '<div class="empty">Nu ai trimis încă nicio campanie.</div>';
+
+  $('em-links').innerHTML = EM_LINKS.map(([p, l]) => `<span data-u="${esc(INSTANT_ORIGIN + p)}" onclick="$('em-burl').value=this.dataset.u;emDirty()">${l}</span>`).join('');
+  if(emCur) syncAudNote();
+}
+const INSTANT_ORIGIN = 'https://giveawayscommunity.com';
+
+/* ── editor ── */
+function emForm(){
+  return {
+    name: $('em-name').value.trim() || 'Fără nume', subject: $('em-subject').value.trim(), heading: $('em-heading').value.trim(),
+    body: $('em-body').value, button_text: $('em-btext').value.trim(), button_url: $('em-burl').value.trim(), audience: $('em-aud').value || 'all'
+  };
+}
+function fillEmForm(d){
+  $('em-name').value = d.name || ''; $('em-subject').value = d.subject || ''; $('em-heading').value = d.heading || '';
+  $('em-body').value = d.body || ''; $('em-btext').value = d.button_text || ''; $('em-burl').value = d.button_url || '';
+  $('em-aud').value = d.audience || 'all';
+  $('em-ed-title').textContent = d.id ? '✏️ ' + (d.name || 'Ciornă') : '＋ Ciornă nouă';
+  $('em-alert').classList.remove('show');
+  $('em-editor').style.display = 'block';
+  emIsDirty = false; syncAudNote(); renderEmailPreview(); syncEmailAt();
+}
+function emLeaveOk(){ return !emIsDirty || confirm('Ai modificări nesalvate în ciorna deschisă. Le pierzi?'); }
+function newDraft(){
+  if(!emLeaveOk()) return;
+  emCur = { id:null };
+  fillEmForm({ name:'', subject:'', heading:'', body:'', button_text:'Play now', button_url: INSTANT_ORIGIN + '/play/', audience:'all' });
+  renderEmail(); $('em-editor').scrollIntoView({ behavior:'smooth' });
+}
+function openDraft(id){
+  if(!emLeaveOk()) return;
+  const d = emDrafts.find(x => x.id === id); if(!d) return;
+  emCur = d; fillEmForm(d); renderEmail(); $('em-editor').scrollIntoView({ behavior:'smooth' });
+}
+function emDirty(){ emIsDirty = true; syncAudNote(); renderEmailPreview(); }
+function syncAudNote(){
+  if(!emOv) return;
+  const n = { all:emOv.count_all, verified:emOv.count_verified, buyers:emOv.count_buyers }[$('em-aud').value] || 0;
+  const left = emOv.left_today;
+  let t = `Primesc doar cei cu email alerts pornit, email confirmat și care nu sunt autoexcluși. Acum: <b>${n}</b> adrese.`;
+  if(n > left) t += ` <br><span style="color:var(--orange)">⚠️ Azi mai pot pleca doar <b>${left}</b>. Restul de <b>${n - left}</b> pleacă singuri în zilele următoare (câte ${emOv.daily_limit - emOv.daily_reserve}/zi).</span>`;
+  if(n > emOv.monthly_limit - emOv.used_month) t += ` <br><span style="color:var(--red)">⚠️ Nu încap toți în limita lunii asteia (${emOv.monthly_limit - emOv.used_month} rămase).</span>`;
+  $('em-aud-note').innerHTML = t;
+}
+function syncEmailAt(){
+  const v = $('em-at').value;
+  if(!v){ $('em-at-note').innerHTML = 'Alege data și ora, apoi apasă „Programează”. Pleacă în cel mult 5 minute după ora aleasă.'; return; }
+  const d = new Date(v);
+  $('em-at-note').innerHTML = `Pleacă pe <b>${d.toLocaleString('ro-RO',{ day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' })}</b> ora României = <b>${ukTime(d)}</b> UK (în cel mult 5 minute după).`;
+}
+
+/* ── previzualizare: ACEEAȘI regulă ca în send-campaign ── */
+function emailPreviewHtml(m, username){
+  const name = username || 'there';
+  const e = s => esc(String(s ?? '').replace(/\{name\}/gi, name)).replace(/'/g, '&#39;');
+  const url = /^https:\/\/[^\s"'<>]+$/i.test(m.button_url) ? m.button_url : '';
+  const paras = e(m.body).trim().split(/\n\s*\n/).filter(Boolean).map(p =>
+    `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#e4e0d8">${p.replace(/\*\*(.+?)\*\*/g, '<b style="color:#ffffff">$1</b>').replace(/\n/g, '<br>')}</p>`).join('');
+  const button = url && m.button_text ? `<a href="${esc(url)}" target="_blank" style="display:inline-block;margin-top:8px;background:#e2bf70;color:#17130c;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 28px;border-radius:999px">${e(m.button_text)}</a>` : '';
+  const heading = m.heading ? `<h1 style="margin:0 0 16px;font-size:28px;line-height:1.15;color:#ffffff">${e(m.heading)}</h1>` : '';
+  return `<!doctype html><html><body style="margin:0;background:#f7f4ed;font-family:Arial,Helvetica,sans-serif;color:#101010">
+<div style="max-width:520px;margin:0 auto;padding:14px 12px 4px;font-size:12px;color:#706d67">Subject: <b style="color:#101010">${e(m.subject) || '—'}</b></div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f4ed;padding:14px 12px 28px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px">
+<tr><td style="padding:0 6px 16px;font-weight:bold;letter-spacing:3px;font-size:13px;color:#101010">GIVEAWAYS <span style="color:#c9962d">COMMUNITY</span></td></tr>
+<tr><td style="background:#121110;border-radius:24px;padding:32px 28px;color:#ffffff">
+<p style="margin:0 0 6px;font-size:13px;color:#c8c4bc">Hi ${esc(name)},</p>
+${heading}${paras || '<p style="color:#706d67">(textul apare aici)</p>'}${button}
+</td></tr>
+<tr><td style="padding:18px 6px 0;font-size:12px;line-height:1.5;color:#706d67">
+18+ only. Please play responsibly.<br>
+You're getting this because you turned on email alerts on giveawayscommunity.com.<br>
+<a href="#" style="color:#706d67">Unsubscribe from emails</a>
+</td></tr></table></td></tr></table></body></html>`;
+}
+function renderEmailPreview(){ $('em-preview').srcdoc = emailPreviewHtml(emForm(), 'Carlos'); }
+
+/* ── salvare / ștergere / duplicare ── */
+async function saveDraft(silent){
+  const f = emForm();
+  if(f.button_url && !/^https:\/\//i.test(f.button_url)){ showAlert('em-alert','error', ERRORS.bad_url); return null; }
+  f.updated_at = new Date().toISOString();
+  const q = emCur && emCur.id
+    ? sb.from('email_campaigns').update(f).eq('id', emCur.id).select().single()
+    : sb.from('email_campaigns').insert(f).select().single();
+  const { data, error } = await q;
+  if(error){ showAlert('em-alert','error', errMsg(error)); return null; }
+  emCur = data; emIsDirty = false;
+  $('em-ed-title').textContent = '✏️ ' + (data.name || 'Ciornă');
+  if(!silent) showAlert('em-alert','success','💾 Ciorna e salvată.');
+  await loadEmail();
+  return data;
+}
+async function duplicateDraft(id){
+  const d = emDrafts.find(x => x.id === id); if(!d) return;
+  const { id:_, created_at, updated_at, times_sent, last_sent_at, ...rest } = d;
+  const { data, error } = await sb.from('email_campaigns').insert({ ...rest, name: (d.name || 'Ciornă') + ' (copie)' }).select().single();
+  if(error) return flash('error', errMsg(error));
+  await loadEmail(); emIsDirty = false; openDraft(data.id);
+}
+async function deleteDraft(id){
+  const d = emDrafts.find(x => x.id === id); if(!d) return;
+  if(!confirm(`Ștergi ciorna „${d.name}”? Istoricul trimiterilor rămâne.`)) return;
+  const { error } = await sb.from('email_campaigns').delete().eq('id', id);
+  if(error) return flash('error', errMsg(error));
+  if(emCur && emCur.id === id){ emCur = null; emIsDirty = false; $('em-editor').style.display = 'none'; }
+  loadEmail();
+}
+
+/* ── test / trimitere / programare ── */
+async function testDraft(){
+  const f = emForm();
+  if(!f.subject || !f.body.trim()) return showAlert('em-alert','error', ERRORS.empty_email);
+  showAlert('em-alert','info','🧪 Trimit testul pe adresa ta…');
+  try{
+    const r = await invokeCampaign({ mode:'test', ...f });
+    showAlert('em-alert','success', `🧪 Test trimis pe <b>${esc(r.to)}</b>. Verifică și la Promotions / Spam.`);
+    loadEmail();
+  }catch(e){ showAlert('em-alert','error','🧪 ' + esc(e.message)); }
+}
+async function scheduleDraft(later){
+  const f = emForm();
+  if(!f.subject || !f.body.trim()) return showAlert('em-alert','error', ERRORS.empty_email);
+  let at = null;
+  if(later){
+    if(!$('em-at').value) return showAlert('em-alert','error','Alege data și ora la „Programează”.');
+    at = new Date($('em-at').value);
+    if(at < new Date()) return showAlert('em-alert','error', ERRORS.past_time);
+  }
+  const n = { all:emOv.count_all, verified:emOv.count_verified, buyers:emOv.count_buyers }[f.audience] || 0;
+  if(!n) return showAlert('em-alert','error','Nu e nimeni în lista de destinatari aleasă.');
+  const when = at ? `pe ${at.toLocaleString('ro-RO',{ day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' })}` : 'ACUM';
+  const over = !at && n > emOv.left_today ? `\n\nAzi pleacă ${emOv.left_today}, restul de ${n - emOv.left_today} în zilele următoare.` : '';
+  if(!confirm(`Trimiți „${f.subject}” ${when} la ${AUD[f.audience].toLowerCase()} (~${n} adrese)?${over}`)) return;
+
+  const saved = await saveDraft(true); if(!saved) return;
+  const { data: sendId, error } = await sb.rpc('admin_email_schedule', { p_campaign: saved.id, p_at: at ? at.toISOString() : null });
+  if(error) return showAlert('em-alert','error', errMsg(error));
+  if(at){
+    showAlert('em-alert','success', `⏰ Programată ${when} (ora României). O poți anula din „Istoric trimiteri”.`);
+    $('em-at').value = ''; syncEmailAt();
+    return loadEmail();
+  }
+  showAlert('em-alert','info','📤 Se trimite…');
+  try{
+    const r = await invokeCampaign({ mode:'run' });
+    const s = (await sb.from('email_sends').select('total,sent,failed,skipped').eq('id', sendId).single()).data || {};
+    const left = Math.max((s.total || 0) - (s.sent || 0) - (s.failed || 0) - (s.skipped || 0), 0);
+    let msg = `📤 Trimise: <b>${s.sent || 0}</b> din ${s.total || 0}.`;
+    if(s.failed) msg += ` Eșuate: ${s.failed}.`;
+    if(left) msg += ` Restul de <b>${left}</b> pleacă singuri când se eliberează limita.`;
+    if(r.last_error) msg += ` <br>⚠️ ${esc(r.last_error)}`;
+    showAlert('em-alert', r.last_error ? 'warn' : 'success', msg);
+  }catch(e){
+    showAlert('em-alert','error','⚠️ Trimiterea e salvată, dar funcția nu a răspuns: ' + esc(e.message) + '. Jobul cron o reia în cel mult 5 minute.');
+  }
+  loadEmail();
+}
+async function cancelSend(id){
+  const s = emSends.find(x => x.id === id); if(!s) return;
+  if(!confirm(s.status === 'scheduled' ? 'Anulezi trimiterea programată?' : `Oprești trimiterea? Cei ${s.sent} care au primit deja rămân cu emailul, restul nu-l mai primesc.`)) return;
+  const { error } = await sb.rpc('admin_email_cancel', { p_send: id });
+  if(error) return flash('error', errMsg(error));
+  loadEmail();
+}
+async function saveEmailSettings(){
+  const d = +$('em-daily').value, m = +$('em-monthly').value, r = +$('em-reserve').value;
+  if(!(d > 0) || !(m > 0) || r < 0) return flash('error','Scrie numere valide.');
+  const { error } = await sb.rpc('admin_email_settings', { p_daily: d, p_monthly: m, p_reserve: r });
+  if(error) return flash('error', errMsg(error));
+  flash('success','💾 Limitele sunt salvate.');
+  loadEmail();
+}
+window.addEventListener('beforeunload', e => { if(emIsDirty){ e.preventDefault(); e.returnValue = ''; } });
 
 /* ═══ PORNIRE ══════════════════════════════════════════════════ */
 syncAccessFields();
