@@ -2,19 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-<title>Instant Prizes — Giveaways Community</title>
-<meta name="description" content="Spin for instant prizes. Every prize is listed from the start, every draw is public.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Giveaways Community — Win Real Prizes</title>
+<meta name="description" content="Transparent raffles, live draws, instant prizes and a community cashback pool. Every ticket counts.">
 <meta name="theme-color" content="#f7f4ed">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Instant Prizes">
+<meta name="apple-mobile-web-app-title" content="Giveaways">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://giveawayscommunity.com/play/">
-<meta property="og:title" content="Instant Prizes — Giveaways Community">
-<meta property="og:description" content="Spin for instant prizes. Every prize is listed from the start, every draw is public.">
+<meta property="og:url" content="https://giveawayscommunity.com/">
+<meta property="og:title" content="Giveaways Community — Win Real Prizes">
+<meta property="og:description" content="Transparent raffles, live draws, instant prizes and a community cashback pool.">
 <meta property="og:image" content="https://giveawayscommunity.com/og-image-2026.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -23,1227 +22,1080 @@
 <meta name="twitter:image" content="https://giveawayscommunity.com/og-image-2026.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,500&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BSVJT515DF"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-BSVJT515DF');
+</script>
 <style>
-/* Același sistem vizual ca giveawayscommunity.com */
-:root{--ink:#101010;--muted:#706d67;--paper:#f7f4ed;--white:#fff;--gold:#c9962d;--gold2:#efd48e;--goldtxt:#f0d08a;--line:#e7e0d5;--shadow:0 22px 70px rgba(43,32,13,.09);--green:#1f9d6d;--red:#c0392b;--orange:#c2610c}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;overscroll-behavior-y:contain;min-height:100vh}
-a{color:inherit}
-.shell{width:min(860px,calc(100% - 40px));margin:auto}
+:root{--ink:#101010;--muted:#706d67;--paper:#f7f4ed;--white:#fff;--gold:#c9962d;--gold2:#efd48e;--line:#e7e0d5;--shadow:0 22px 70px rgba(43,32,13,.09)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:82px}body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}a{color:inherit;text-decoration:none}.shell{width:min(1240px,calc(100% - 40px));margin:auto}.eyebrow{font:700 11px/1 'Manrope';letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(247,244,237,.9);backdrop-filter:blur(18px);border-bottom:1px solid rgba(231,224,213,.85)}.navin{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font:800 18px/1 'Manrope';letter-spacing:.12em}.brand-logo{width:40px;height:40px;border-radius:12px;object-fit:cover;box-shadow:0 3px 14px rgba(201,150,45,.18)}.navlinks{display:flex;gap:26px;color:#4f4d47;font-size:13px;font-weight:600}.navright{display:flex;align-items:center;gap:12px}.langs{display:flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.65)}.lang-btn{border:0;background:transparent;padding:7px 10px;border-radius:99px;font-size:11px;font-weight:800;color:#77736c;cursor:pointer}.lang-btn.active{background:var(--ink);color:white}.navcta{background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:12px;font-weight:800}
+.hero{padding:68px 0 42px}.herogrid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:34px;align-items:stretch}.herocopy{min-width:0;padding:42px 0;display:flex;flex-direction:column;justify-content:center}.hero h1{font:800 clamp(58px,7.6vw,112px)/.86 'Manrope';letter-spacing:-.065em;max-width:100%;overflow-wrap:normal}.hero h1 em{font-family:'Playfair Display';font-weight:500;color:var(--gold);letter-spacing:-.035em}.lang-ro .hero h1{font-size:clamp(54px,6.3vw,88px);line-height:.9}.lang-it .hero h1{font-size:clamp(56px,6.8vw,96px);line-height:.9}.lead{max-width:610px;margin:28px 0;color:var(--muted);font-size:18px;line-height:1.65}.actions{display:flex;gap:12px;flex-wrap:wrap}.cta{display:inline-flex;align-items:center;justify-content:center;padding:15px 21px;border-radius:999px;border:1px solid var(--ink);font-size:13px;font-weight:800}.cta.primary{background:var(--ink);color:#fff}.trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;color:#7c786f;font-size:12px;font-weight:700}.trust span:before{content:'•';color:var(--gold);margin-right:8px}
+.featured{background:var(--ink);color:white;border-radius:36px;padding:22px;min-height:650px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.featured:before{content:'';position:absolute;width:430px;height:430px;border-radius:50%;right:-130px;top:-110px;background:radial-gradient(circle,rgba(226,191,112,.35),transparent 68%)}.featuredmedia{height:320px;border-radius:24px;background:linear-gradient(135deg,#27231b,#0f0f0f);overflow:hidden;position:relative}.featuredmedia img,.featuredmedia video{width:100%;height:100%;object-fit:cover}.statusbadge{position:absolute;top:18px;left:18px;background:#fff;color:#111;padding:8px 12px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.statusbadge.live:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#1f9d6d;margin-right:7px}.featuredbody{padding:24px 8px 8px;position:relative}.featuredname{font:800 34px/1.02 'Manrope';letter-spacing:-.04em;margin-top:8px}.featureddesc{margin-top:10px;color:#c8c4bc;font-size:14px}.featuredmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.meta{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:13px}.meta b{display:block;font:800 18px/1 'Manrope';color:#f0d08a}.meta span{display:block;color:#9f9a90;font-size:10px;margin-top:6px;text-transform:uppercase;letter-spacing:.1em}.countbox{border:1px solid rgba(240,208,138,.25);background:rgba(240,208,138,.07);border-radius:16px;padding:13px 15px;margin:0 0 16px}.counttop{display:flex;justify-content:space-between;gap:12px;align-items:center}.countlabel{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#c9b37e;font-weight:800}.counttime{font:800 16px/1 'Manrope';color:#f3d995;white-space:nowrap}.countdate{font-size:10px;color:#8f8a81;margin-top:7px}.featured .cta{width:100%;border:0;background:#f2d38f;color:#111}
+.value{padding:10px 0 34px}.valuegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.valuecard{background:rgba(255,255,255,.64);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:16px}.valuenum{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#f2d38f;font:800 13px 'Manrope'}.valuecard h3{font:800 16px 'Manrope';margin-bottom:5px}.valuecard p{color:var(--muted);font-size:13px;line-height:1.55}
+.section{padding:72px 0}.white{background:#fff}.dark{background:#101010;color:#fff}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:28px}.sectionhead h2{font:800 clamp(38px,5vw,72px)/.95 'Manrope';letter-spacing:-.055em;margin-top:10px}.sectionhead p{max-width:500px;color:var(--muted);font-size:14px;line-height:1.65}.dark .sectionhead p{color:#a8a39a}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.raffle{background:var(--paper);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}.rafflemedia{height:235px;background:#e8e1d5;position:relative;overflow:hidden}.rafflemedia img,.rafflemedia video{width:100%;height:100%;object-fit:cover}.rbadge{position:absolute;top:15px;left:15px;background:rgba(255,255,255,.94);padding:7px 10px;border-radius:99px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.1em}.rbody{padding:20px;display:flex;flex-direction:column;flex:1}.raffle h3{font:800 23px/1.05 'Manrope';letter-spacing:-.03em}.desc{color:var(--muted);font-size:13px;margin:7px 0 16px}.rcount{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:14px}.rcount .countlabel{color:#8d6b26}.rcount .counttime{color:var(--ink);font-size:14px}.rcount .countdate{color:#908a81}.pricerow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.pricerow b{font:800 18px 'Manrope';color:var(--ink)}.progress{height:6px;background:#ddd6cb;border-radius:99px;overflow:hidden;margin:15px 0 7px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px}.progresscopy{font-size:10px;color:#88827a;display:flex;justify-content:space-between}.instant{margin:14px 0;padding:12px 13px;border-radius:15px;background:#fff8e9;border:1px solid #eeddb6;color:#6d541a;font-size:11px;font-weight:800}.raffle .cta{margin-top:auto;background:var(--ink);color:white;border:0;border-radius:14px}.empty{padding:38px;border:1px dashed var(--line);border-radius:24px;color:var(--muted);grid-column:1/-1;text-align:center}
+.winners{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.winnerwall{background:#181818;border:1px solid #262626;border-radius:28px;padding:12px}.winner{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:15px;border-bottom:1px solid #262626}.winner:last-child{border:0}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#29251e;color:#e7c774;font-weight:900}.winner b{font-size:13px}.winner small{display:block;color:#88847d;margin-top:3px}.winnerprize{color:#f0d08a;font:800 13px 'Manrope'}
+.cashback{border-radius:28px;padding:34px;background:linear-gradient(145deg,#c9952d,#e7c879);color:#17130c;display:flex;flex-direction:column;justify-content:space-between;min-height:430px;transition:transform .2s,box-shadow .2s}.cashback:hover{transform:translateY(-3px);box-shadow:0 22px 55px rgba(201,150,45,.18)}.cashback h3{font:800 42px/.95 'Manrope';letter-spacing:-.05em}.cashback p{font-size:14px;line-height:1.7;margin-top:16px;max-width:500px}.cashbackbottom{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-top:32px}.cashback .big{font:800 clamp(50px,6vw,86px)/1 'Manrope';letter-spacing:-.07em}.cashbackcta{padding:12px 16px;background:rgba(16,16,16,.9);color:#fff;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{border-top:1px solid var(--line);padding-top:16px}.step b{font:800 12px 'Manrope';color:var(--gold)}.step h3{font:800 18px 'Manrope';margin:24px 0 8px}.step p{font-size:13px;color:var(--muted);line-height:1.55}
+.community{border-radius:34px;background:var(--ink);color:white;padding:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}.community h2{font:800 clamp(38px,5vw,70px)/.95 'Manrope';letter-spacing:-.05em}.community p{color:#a8a39a;margin:16px 0;line-height:1.65}.communitylinks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.communitylinks a{padding:19px;border:1px solid #2c2c2c;border-radius:18px;background:#161616;font-size:13px;font-weight:800}.communitylinks a:hover{border-color:#4a4335}.communitylinks span{display:block;color:#77736c;font-size:10px;margin-top:5px;font-weight:500}
+.faqwrap{max-width:900px}.faqitem{border-bottom:1px solid var(--line)}.faqq{width:100%;display:flex;justify-content:space-between;gap:18px;align-items:center;padding:22px 0;background:none;border:0;text-align:left;color:var(--ink);font:800 17px/1.35 'Manrope';cursor:pointer}.faqplus{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:18px;flex:none;transition:transform .2s}.faqitem.open .faqplus{transform:rotate(45deg)}.faqa{display:none;padding:0 48px 22px 0;color:var(--muted);font-size:14px;line-height:1.75}.faqitem.open .faqa{display:block}.faqa a{color:var(--gold);font-weight:700}
+footer{padding:28px 0 42px;color:#8b867d;font-size:11px}.footerin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.mobilebar{display:none}
+@media(max-width:960px){.navlinks{display:none}.herogrid,.winners,.community{grid-template-columns:1fr}.featured{min-height:auto}.valuegrid,.cards{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr 1fr}.herocopy{padding-top:18px}.featuredmedia{height:360px}.lang-ro .hero h1,.lang-it .hero h1{font-size:clamp(54px,9vw,82px)}}
+@media(max-width:620px){.shell{width:min(100% - 24px,1240px)}.navin{height:67px}.brand{font-size:14px}.brand-logo{width:34px;height:34px;border-radius:10px}.navcta{display:none}.hero{padding-top:38px}.hero h1{font-size:56px}.lang-ro .hero h1{font-size:50px;line-height:.91}.lang-it .hero h1{font-size:52px;line-height:.91}.lead{font-size:15px}.actions .cta{flex:1}.featured{border-radius:28px;padding:14px}.featuredmedia{height:250px}.featuredname{font-size:28px}.featuredmeta{grid-template-columns:repeat(3,1fr)}.meta{padding:10px}.meta b{font-size:15px}.counttop{align-items:flex-start;flex-direction:column;gap:7px}.valuegrid,.cards,.how{grid-template-columns:1fr}.section{padding:52px 0}.sectionhead{display:block}.sectionhead p{margin-top:12px}.community{padding:28px}.communitylinks{grid-template-columns:1fr}.cashbackbottom{align-items:flex-start;flex-direction:column}.faqaq{}.faqq{font-size:15px}.faqa{padding-right:0}.mobilebar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:80;background:rgba(15,15,15,.96);backdrop-filter:blur(16px);border:1px solid #2b2b2b;border-radius:18px;padding:8px;color:#eee;box-shadow:0 16px 45px rgba(0,0,0,.22)}.mobilebar a{text-align:center;font-size:9px;font-weight:800;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px}.mobilebar svg,.mobilebar img{width:20px;height:20px;display:block}.mobilebar .channel-icon{filter:none}.mobilebar .homeicon{font-size:18px;line-height:20px}body{padding-bottom:90px}}
+/* ═══ ADĂUGIRI PESTE DESIGNUL V5 ═══════════════════════════════ */
 
-/* NAV */
-.nav{position:sticky;top:0;z-index:50;background:rgba(247,244,237,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(231,224,213,.85);padding-top:env(safe-area-inset-top)}
-.navin{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;font:800 17px/1 'Manrope';letter-spacing:.12em;text-decoration:none}
-.brand-logo{width:40px;height:40px;border-radius:12px;object-fit:cover;box-shadow:0 3px 14px rgba(201,150,45,.18)}
-.brand small{display:block;font:700 10px/1 'Manrope';letter-spacing:.18em;color:var(--gold);margin-top:5px}
-.navright{display:flex;align-items:center;gap:10px}
-.navlink{white-space:nowrap;font-size:12px;font-weight:700;color:#4f4d47;text-decoration:none}
-.user-chip{white-space:nowrap;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:6px 6px 6px 16px;font:700 12px 'DM Sans';cursor:pointer;min-height:40px}
-.user-chip b{color:var(--goldtxt)}
-.user-chip .av{width:28px;height:28px;border-radius:50%;background:#29251e;color:#e7c774;display:grid;place-items:center;font-weight:900;font-size:12px}
+/* Imaginile premiilor nu se mai taie — se încadrează întregi pe fundal alb */
+.featuredmedia{background:#fff}
+.featuredmedia img,.featuredmedia video{width:100%;height:100%;object-fit:contain;background:#fff}
+.rafflemedia{background:#fff}
+.rafflemedia img,.rafflemedia video{width:100%;height:100%;object-fit:contain;background:#fff}
 
-/* HERO */
-.hero{padding:44px 0 26px}
-.eyebrow{font:700 11px/1 'Manrope';letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.hero h1{font:800 clamp(46px,7vw,84px)/.9 'Manrope';letter-spacing:-.06em;margin-top:14px}
-.hero h1 em{font-family:'Playfair Display';font-weight:500;color:var(--gold);letter-spacing:-.03em}
-.hero p{max-width:560px;margin-top:18px;color:var(--muted);font-size:16px;line-height:1.65}
+/* Badge-ul de stare mutat în dreapta ca să nu acopere textul din grafică */
+.statusbadge{left:auto;right:18px}
+.rbadge{left:auto;right:15px}
+.statusbadge.live:before,.rbadge.live:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:middle}
+.rbadge.upcoming,.statusbadge.upcoming{background:#efd48e;color:#2a1f06}
+.rbadge.drawn,.statusbadge.drawn{background:rgba(255,255,255,.9);color:#6b6b6b}
 
-/* TABS */
-.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.65);margin-bottom:22px;width:max-content;max-width:100%;overflow-x:auto}
-.tab{border:0;background:transparent;padding:10px 18px;border-radius:99px;font:800 12px 'DM Sans';color:#77736c;cursor:pointer;white-space:nowrap}
-.tab.active{background:var(--ink);color:#fff}
-.section{display:none;padding-bottom:60px}
-.section.active{display:block}
+/* Slider imagini pe carduri */
+.mediawrap{position:absolute;inset:0}
+.mslide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0;transition:opacity .4s ease;cursor:zoom-in}
+.mslide.active{opacity:1}
+.mnav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:19px;line-height:1;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center}
+.mnav:hover{background:rgba(0,0,0,.72)}
+.mprev{left:10px}.mnext{right:10px}
+.mdots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:3}
+.mdot{width:6px;height:6px;border-radius:50%;border:none;padding:0;background:rgba(0,0,0,.28);cursor:pointer}
+.mdot.active{background:#111}
 
-/* CARDS / FORMS */
-.card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px;margin-bottom:16px;box-shadow:var(--shadow)}
-.card-title{font:800 28px/1.05 'Manrope';letter-spacing:-.04em;margin-bottom:8px}
-.card-sub{font-size:14px;color:var(--muted);margin-bottom:18px;line-height:1.6}
-label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:14px 0 6px}
-input,select{width:100%;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;outline:none}
-input:focus,select:focus{border-color:var(--gold);background:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 22px;border-radius:999px;border:1px solid var(--ink);font:800 13px 'DM Sans';cursor:pointer;background:transparent;color:var(--ink)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn-gold{background:var(--ink);color:#fff}
-.btn-ghost{background:transparent;color:var(--ink)}
-.btn-full{width:100%;margin-top:18px}
-.link-btn{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;margin-top:14px;font-family:inherit}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.excluded{position:fixed;inset:0;z-index:200;background:rgba(247,244,237,.97);overflow-y:auto;padding:max(24px,env(safe-area-inset-top)) 16px 40px}
-.excluded .card{max-width:520px;margin:6vh auto 0}
-.excluded h2{font:800 30px/1.1 'Manrope';letter-spacing:-.03em;margin-bottom:10px}
-.excluded p{font-size:15px;line-height:1.6;color:var(--ink);margin-top:10px}
-.excluded ul{margin:10px 0 0 20px;font-size:14px;line-height:1.8}
-.excluded a{color:#8d6b26;font-weight:700}
-.break-box{border-top:1px solid var(--line);padding:12px 0 4px;font-size:14px}
-.break-box .btn{margin-top:10px}
-.alert{padding:13px 16px;border-radius:16px;font-size:14px;margin-bottom:14px;display:none;line-height:1.55}
-.alert.show{display:block}
-.alert-success{background:#eaf6ef;border:1px solid #c7e6d4;color:#17734f}
-.alert-error{background:#fbeceb;border:1px solid #f1cdca;color:var(--red)}
-.alert-info{background:#f1efe9;border:1px solid var(--line);color:#4f4d47}
-.alert-warn{background:#fdf3e6;border:1px solid #f3dcbc;color:var(--orange)}
-.auth-switch{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--paper);margin-bottom:18px}
-.auth-switch button{flex:1;padding:11px;border:none;background:transparent;color:#77736c;font:800 12px 'DM Sans';border-radius:999px;cursor:pointer}
-.auth-switch button.active{background:var(--ink);color:#fff}
-.notifcard{background:var(--ink);color:#fff;border:0}
-.notifcard .card-title{color:#fff;font-size:24px}
-.notifcard .card-sub{color:#c8c4bc;margin-bottom:14px}
-.notifcard .btn-gold{background:linear-gradient(145deg,#c9952d,#e7c879);color:#17130c;border:0}
-.notifcard ol{margin:6px 0 4px 20px;color:#e9e5dc;font-size:14px;line-height:1.7}
-.notifcard .link-btn{color:#a8a39a}
-.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
-.toggle-row:first-of-type{border-top:0}
-.toggle-row input{width:20px;height:20px;accent-color:var(--ink)}
-.pill-time{background:#fff;border:1px solid var(--line);color:#8d6b26}
-.warn-box{background:rgba(240,208,138,.18);border:1px solid rgba(201,150,45,.35);border-radius:16px;padding:15px;font-size:14px;line-height:1.6;margin-top:14px}
-.warn-box b{color:#8d6b26}
-.phone-row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px}
-.phone-row select{padding:14px 10px}
-.phone-box{border-top:1px solid var(--line);padding:12px 0 4px;font-size:14px}
-.phone-box .btn{margin-top:10px}
-.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.5;color:var(--ink);font-weight:500}
-.check input{width:20px;height:20px;margin-top:1px;flex-shrink:0;accent-color:var(--ink)}
+/* Coduri promo */
+.promos{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.promo{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(201,150,45,.32);background:rgba(201,150,45,.09);border-radius:10px;padding:5px 11px;font-size:11px}
+.promo b{font-weight:800;letter-spacing:.04em}
+.promo span{color:var(--muted)}
+.featured .promo{border-color:rgba(239,212,142,.28);background:rgba(239,212,142,.1)}
+.featured .promo span{color:rgba(255,255,255,.55)}
+.featured .promo b{color:var(--gold2)}
 
-/* COMPETIȚII */
-.comp{display:flex;align-items:center;gap:14px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:22px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;color:var(--ink);font-family:inherit}
-.comp:hover{border-color:#d6c9b1;background:#fff}
-.comp-icon{width:50px;height:50px;border-radius:16px;background:var(--ink);color:var(--goldtxt);display:grid;place-items:center;font-size:22px;flex-shrink:0}
-.comp-main{flex:1;min-width:0}
-.comp-name{font:800 17px/1.15 'Manrope';letter-spacing:-.02em}
-.comp-sub{font-size:12px;color:var(--muted);margin-top:6px}
-.bar{height:6px;background:#ece5d8;border-radius:6px;margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
-.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-right:7px;background:#fff;border:1px solid var(--line)}
-.pill-live{color:var(--green)}
-.pill-paused{color:var(--orange)}
-.pill-closed{color:#8b867d}
-.back-btn{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font:700 13px 'DM Sans';cursor:pointer;border:none;background:none;margin-bottom:16px}
-.back-btn:hover{color:var(--ink)}
+/* Premii instant listate ca pastile */
+.inschips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.inschip{border:1px solid rgba(201,150,45,.3);background:rgba(201,150,45,.08);color:#8a6412;border-radius:9px;padding:4px 10px;font-size:11px;font-weight:700}
 
-/* CARDUL DE JOC — ca un card „featured” de pe site */
-.playcard{background:var(--ink);color:#fff;border-radius:32px;padding:26px 22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.playcard:before{content:'';position:absolute;width:430px;height:430px;border-radius:50%;right:-150px;top:-140px;background:radial-gradient(circle,rgba(226,191,112,.32),transparent 68%);pointer-events:none}
-.playcard > *{position:relative}
-.playcard .card-title{color:#fff;font-size:32px}
-.playcard .card-sub{color:#c8c4bc}
-.playcard .card-sub a{color:var(--goldtxt);font-weight:700}
-.status-line{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 20px}
-.status-line span{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 13px;font-size:10px;color:#9f9a90;text-transform:uppercase;letter-spacing:.1em}
-.status-line b{display:block;font:800 22px/1 'Manrope';color:var(--goldtxt);margin-bottom:6px;letter-spacing:-.02em;text-transform:none}
-.slot-machine{position:relative;background:rgba(240,208,138,.07);border:1px solid rgba(240,208,138,.25);border-radius:24px;padding:20px 14px;margin:0 auto 18px;max-width:390px;--rh:64px;--rw:46px;--rf:40px}
-.slot-label{font:700 10px/1 'Manrope';color:#9f9a90;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin-bottom:14px}
-.slot-display{position:relative;display:flex;gap:6px;justify-content:center;background:#0a0a0a;border-radius:16px;padding:12px 10px;border:1px solid rgba(255,255,255,.08)}
-.slot-payline{position:absolute;left:6px;right:6px;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,rgba(240,208,138,.85),transparent);pointer-events:none;z-index:2}
-.reel{position:relative;width:var(--rw);height:var(--rh);overflow:hidden;border-radius:9px;background:linear-gradient(#050505,#1a1814 50%,#050505)}
-.reel:after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.75),transparent 30%,transparent 70%,rgba(0,0,0,.75));pointer-events:none}
-.reel-strip{will-change:transform}
-.reel-strip div{height:var(--rh);display:flex;align-items:center;justify-content:center;font:500 var(--rf)/1 'DM Mono',monospace;color:var(--goldtxt)}
-.reel.spinning .reel-strip{animation:reelLoop .32s linear infinite;filter:blur(1.6px)}
-.reel.landing .reel-strip{filter:blur(1px)}
-.reel.hit{box-shadow:0 0 0 2px var(--gold),0 0 18px rgba(240,208,138,.6)}
-@keyframes reelLoop{from{transform:translateY(0)}to{transform:translateY(calc(var(--rh) * -10))}}
-.slot-bulbs{position:absolute;inset:-1px;border-radius:24px;pointer-events:none}
-.slot-bulb{position:absolute;width:6px;height:6px;border-radius:50%;background:#5a4a28;transform:translate(-50%,-50%)}
-.slot-machine.running .slot-bulb{animation:bulbChase .8s linear infinite}
-.slot-machine.win .slot-bulb{animation:bulbFlash .25s steps(2) infinite}
-@keyframes bulbChase{0%,60%,100%{background:#5a4a28;box-shadow:none}20%{background:var(--goldtxt);box-shadow:0 0 8px var(--goldtxt)}}
-@keyframes bulbFlash{0%{background:var(--goldtxt);box-shadow:0 0 10px var(--goldtxt)}100%{background:#5a4a28;box-shadow:none}}
-.sound-btn{position:absolute;top:10px;right:12px;z-index:3;background:none;border:0;color:#9f9a90;font-size:15px;line-height:1;padding:4px;cursor:pointer;border-radius:8px}
-.sound-btn[aria-pressed="true"]{color:var(--goldtxt)}
-.spin-btn{display:block;width:100%;max-width:380px;margin:0 auto 10px;padding:17px;border:0;border-radius:999px;background:linear-gradient(145deg,#c9952d,#e7c879);color:#17130c;font:800 15px 'Manrope';letter-spacing:.02em;cursor:pointer;box-shadow:0 12px 34px rgba(201,150,45,.25)}
-.spin-btn.alt{background:transparent;border:1px solid rgba(240,208,138,.45);color:var(--goldtxt);box-shadow:none}
-.spin-btn:disabled{opacity:.4;cursor:not-allowed}
-.result{border-radius:22px;padding:22px;text-align:center;margin:4px auto 16px;max-width:420px;animation:fadeUp .4s ease}
-.result.win{background:linear-gradient(145deg,#c9952d,#e7c879);color:#17130c}
-.result.win p{color:#3d3220}
-.result.lose{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
-.result .big{font:800 34px/1.05 'Manrope';letter-spacing:-.04em;margin-top:4px}
-.result p{font-size:14px;color:#a8a39a;margin-top:10px;line-height:1.55}
-.result small{font:700 10px/1 'Manrope';letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.note{font-size:13px;color:#a8a39a;text-align:center;line-height:1.55;margin-top:8px}
-.note a{color:var(--goldtxt);font-weight:700}
+/* Recent Draws — cardul câștigătorului */
+.drawncard .rbody{background:#fff}
+.winnerbox{margin-top:14px;border-radius:18px;padding:18px;background:linear-gradient(145deg,#141414,#232016);text-align:center;color:#fff}
+.winnerbox .wlabel{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:7px}
+.winnerbox .wname{font-family:'Manrope',sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;color:var(--gold2);line-height:1.1;word-break:break-word}
+.winnerbox .wprize{font-size:15px;font-weight:700;margin-top:5px}
+.winnerbox .wdate{font-size:10px;color:rgba(255,255,255,.35);margin-top:8px}
+.cta.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.cta.ghost:hover{color:var(--ink);border-color:var(--gold)}
 
-/* WALLET — ca un card „cashback” de pe site */
-.wallet{border-radius:28px;padding:30px;background:linear-gradient(145deg,#c9952d,#e7c879);color:#17130c;box-shadow:0 22px 55px rgba(201,150,45,.18)}
-.wallet .who{font:700 11px/1 'Manrope';letter-spacing:.18em;text-transform:uppercase;opacity:.75}
-.wallet .bal{font:800 clamp(56px,10vw,86px)/1 'Manrope';letter-spacing:-.07em;margin-top:18px}
-.wallet .val{font-size:15px;font-weight:700;margin-top:6px}
-.wallet .rate{font-size:12px;opacity:.7;margin-top:4px}
-.withdraw{margin-top:24px;display:inline-flex;flex-direction:column;align-items:flex-start;padding:12px 20px;border-radius:999px;border:0;background:rgba(16,16,16,.9);color:#fff;font:800 13px 'DM Sans';cursor:not-allowed}
-.withdraw small{font-weight:600;font-size:11px;color:var(--goldtxt);margin-top:2px}
-.wallet-info{font-size:14px;line-height:1.65;margin-top:18px;max-width:520px}
+/* Banner instalare PWA */
+#pwabanner{position:sticky;top:78px;z-index:45;display:none;align-items:center;gap:12px;justify-content:center;padding:10px 16px;background:linear-gradient(135deg,#1a1a1a,#2a2010);border-bottom:1px solid rgba(239,212,142,.25);color:rgba(255,255,255,.86);font-size:13px}
+#pwabanner.show{display:flex}
+#pwabanner b{color:var(--gold2)}
+#pwabanner .pbtn{background:var(--gold);color:#111;border:none;padding:7px 15px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+#pwabanner .pclose{background:none;border:none;color:rgba(255,255,255,.4);font-size:17px;cursor:pointer;line-height:1}
+#pwamodal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:600;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+#pwamodal.open{display:flex}
+.pwabox{background:#fff;border-radius:26px 26px 0 0;padding:26px 22px 34px;width:100%;max-width:480px}
+.pwabox h3{font-family:'Manrope',sans-serif;font-size:20px;margin-bottom:4px}
+.pwabox>p{color:var(--muted);font-size:13px;margin-bottom:16px}
+.pwatabs{display:flex;gap:8px;margin-bottom:14px}
+.pwatab{flex:1;padding:9px;border:2px solid var(--line);border-radius:11px;background:var(--paper);font-size:13px;font-weight:700;cursor:pointer}
+.pwatab.active{border-color:var(--gold);background:#fdf6e3;color:#8a6412}
+.pwastep{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:7px;font-size:13.5px;line-height:1.5}
+.pwastep i{width:25px;height:25px;border-radius:50%;background:var(--gold);color:#fff;font-style:normal;font-weight:800;font-size:12px;display:grid;place-items:center;flex-shrink:0}
+.pwaclose{float:right;border:none;background:var(--line);width:27px;height:27px;border-radius:50%;cursor:pointer;color:var(--muted)}
 
-/* TABELE / LISTE */
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;max-height:500px;overflow-y:auto;background:#fff}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font:700 10px 'Manrope';letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:11px 14px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0}
-td{padding:12px 14px;border-bottom:1px solid #f0ebe1;white-space:nowrap}
-tr:last-child td{border-bottom:none}
-tr.taken td{color:#a49f96}
-.winnerwall{background:#181818;border:1px solid #262626;border-radius:28px;padding:10px}
-.win-item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:15px;border-bottom:1px solid #262626;color:#fff}
-.win-item:last-child{border:0}
-.win-item .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#29251e;color:#e7c774;font-weight:900}
-.win-item .main{min-width:0}
-.win-item .name{font-size:13px;font-weight:700}
-.win-item .sub{font-size:12px;color:#88847d;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.win-item .prize{color:var(--goldtxt);font:800 13px 'Manrope';white-space:nowrap}
-.empty{text-align:center;padding:34px 16px;color:var(--muted);font-size:14px}
-.winnerwall .empty{color:#88847d}
-.playcard .empty{color:#a8a39a}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px}
-.stat b{display:block;font:800 22px/1 'Manrope';letter-spacing:-.03em}
-.stat span{display:block;font-size:10px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.1em}
+/* Lightbox */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:900;align-items:center;justify-content:center;padding:20px}
+#lightbox.open{display:flex}
+#lightbox img,#lightbox video{max-width:100%;max-height:86vh;border-radius:14px}
+.lbx{position:absolute;border:none;background:rgba(255,255,255,.13);color:#fff;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lbclose{top:20px;right:22px;width:44px;height:44px;font-size:23px}
+.lbprev,.lbnext{top:50%;transform:translateY(-50%);width:50px;height:50px;font-size:30px}
+.lbprev{left:16px}.lbnext{right:16px}
+.lbcount{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-size:13px;background:rgba(0,0,0,.45);padding:6px 15px;border-radius:20px}
 
-/* ROATA (DAILY WHEEL) */
-.wheel-wrap{position:relative;width:min(340px,100%);aspect-ratio:1;margin:6px auto 20px}
-.wheel-wrap canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.wheel-pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #f0d08a;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));z-index:2}
-.wheel-banner{display:none;align-items:center;gap:14px;width:100%;padding:16px 18px;margin-bottom:16px;border:0;border-radius:24px;background:linear-gradient(145deg,#c9952d,#e7c879);color:#17130c;cursor:pointer;text-align:left;font-family:inherit;box-shadow:0 14px 40px rgba(201,150,45,.22)}
-.wheel-banner .wb-icon{font-size:30px}
-.wheel-banner .wb-main{flex:1;min-width:0}
-.wheel-banner b{font:800 17px 'Manrope'}
-.wheel-banner small{display:block;font-size:13px;margin-top:3px}
-.wheel-banner small b{font:800 13px 'DM Sans'}
-.wheel-banner .wb-go{font:800 13px 'DM Sans';background:#101010;color:#fff;border-radius:999px;padding:9px 14px;white-space:nowrap}
-.how-list{margin:0 0 12px 20px;line-height:1.7;font-size:14px;color:var(--ink)}
-.how-list a{color:#8d6b26;font-weight:700}
-#wh-how p,#gw-how p{font-size:14px;color:var(--muted);line-height:1.6;margin-top:8px}
-/* GOLD WHEEL */
-.wheel-switch{display:flex;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px;margin:0 0 16px;width:max-content;max-width:100%}
-.wheel-switch button{border:0;background:none;border-radius:999px;padding:10px 16px;font:800 13px 'DM Sans';color:var(--muted);cursor:pointer;white-space:nowrap}
-.wheel-switch button.active{background:var(--ink);color:#fff}
-.wheel-switch button[data-w="gold"].active{background:linear-gradient(145deg,#c9952d,#e7c879);color:#17130c}
-.playcard.gold{background:radial-gradient(circle at 80% 0%,#3a2c12 0,#121110 55%)}
-.wheel-wrap.gold canvas{box-shadow:0 0 0 6px #c9962d,0 0 0 9px #f0d08a,0 18px 50px rgba(0,0,0,.45)}
+/* Toast notificări */
+.gtoast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2d7d46;color:#fff;padding:12px 22px;border-radius:11px;font-size:14px;font-weight:600;z-index:950;box-shadow:0 10px 40px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.gtoast.err{background:#c0392b}
 
-footer{padding:10px 0 42px;color:#8b867d;font-size:11px}
-.footerin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footerin a{text-decoration:none}
+/* Bara de notificări jos */
+#notifbar{position:fixed;bottom:0;left:0;right:0;background:#101010;border-top:2px solid rgba(239,212,142,.3);padding:15px 18px;display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;z-index:88;color:#fff;font-size:13.5px}
+#notifbar b{color:var(--gold2)}
+#notifbar .nbtn{background:var(--gold);color:#111;border:none;padding:9px 19px;border-radius:9px;font-weight:800;font-size:12.5px;cursor:pointer}
+#notifbar .nclose{background:none;border:none;color:#8b867d;font-size:20px;cursor:pointer}
 
-/* BARA DE JOS PE MOBIL — ca pe site */
-.mobilebar{display:none}
-.confetti-piece{position:fixed;top:0;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:999;animation:cf linear forwards}
-@keyframes cf{0%{transform:translateY(-80px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+/* Cardul de cashback nu mai are gol mare pe desktop */
+.cashback{min-height:auto}
+.cashback>div:first-child{margin-bottom:26px}
 
 @media(max-width:620px){
-  .shell{width:min(100% - 24px,860px)}
-  .navin{height:66px}
-  .brand{font-size:14px}.brand-logo{width:34px;height:34px;border-radius:10px}
-  .navlink .long{display:none}
-  .hero{padding:30px 0 20px}.hero h1{font-size:48px}.hero p{font-size:15px}
-  .tabs{display:none}
-  .card{padding:20px;border-radius:24px}
-  .card-title{font-size:24px}
-  .playcard{border-radius:28px;padding:20px 16px}
-  .playcard .card-title{font-size:26px}
-  .slot-machine{--rh:56px;--rw:40px;--rf:34px;padding:18px 10px}
-  .slot-display{gap:4px;padding:10px 8px}
-  .wallet{padding:24px}
-  .mobilebar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:80;background:rgba(15,15,15,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #2b2b2b;border-radius:18px;padding:8px;box-shadow:0 16px 45px rgba(0,0,0,.22)}
-  .mtab{text-decoration:none;background:none;border:0;color:#a8a39a;text-align:center;font:800 9px 'DM Sans';padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px;cursor:pointer}
-  .mtab span{font-size:18px;line-height:20px}
-  .mtab.active{color:#fff;background:#1f1f1f}
-  body{padding-bottom:96px}
-  .mobilebar.six{grid-template-columns:repeat(6,1fr)}
+  .featuredmedia{height:230px}
+  .winnerbox .wname{font-size:21px}
+  #pwabanner{top:67px;font-size:12px}
+  /* bara fixă de jos nu mai acoperă conținutul */
+  body{padding-bottom:86px}
 }
-@media(max-width:380px){.slot-machine{--rh:50px;--rw:34px;--rf:29px}}
-@media(prefers-reduced-motion:reduce){.reel.spinning .reel-strip,.slot-machine.running .slot-bulb,.slot-machine.win .slot-bulb,.result,.confetti-piece{animation:none}.reel.spinning .reel-strip{filter:none}}
+
+/* ═══ TYPOGRAFIE HERO ROMÂNĂ (preluat din V6) ══════════════════
+   Româna are cuvinte mai lungi și diacritice — are nevoie de reguli
+   proprii, altfel titlul se sparte urât. Afectează DOAR .lang-ro. */
+body.lang-ro .hero h1{font-size:clamp(46px,5vw,70px);line-height:.98;letter-spacing:-.05em}
+body.lang-ro .hero h1 .ro-title-line{display:block;line-height:.98}
+body.lang-ro .hero h1 .ro-title-second{margin-top:10px}
+body.lang-ro .hero h1 em{font-size:.78em;line-height:1.04;letter-spacing:-.025em;display:block;margin-top:5px}
+body.lang-ro .herocopy>.eyebrow{position:relative;top:-16px;margin-bottom:-6px;z-index:2}
+@media(max-width:960px){
+  body.lang-ro .hero h1{font-size:clamp(44px,7.5vw,62px)}
+  body.lang-ro .hero h1 .ro-title-second{margin-top:9px}
+  body.lang-ro .herocopy>.eyebrow{top:-14px;margin-bottom:-5px}
+}
+@media(max-width:620px){
+  body.lang-ro .hero h1{font-size:clamp(37px,9.5vw,41px);line-height:1;letter-spacing:-.04em}
+  body.lang-ro .hero h1 .ro-title-line{line-height:1}
+  body.lang-ro .hero h1 .ro-title-second{margin-top:7px}
+  body.lang-ro .hero h1 em{font-size:.86em;line-height:1.06;margin-top:5px}
+  body.lang-ro .herocopy>.eyebrow{top:-11px;margin-bottom:-3px}
+}
+
+/* ═══ CURRENT POOL + BARA DE BILETE (revenite de pe site-ul live) ═══ */
+.poolbox{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fdf6e3;border:1px solid rgba(201,150,45,.28);border-radius:14px;
+  padding:13px 16px;margin:14px 0}
+.poolbox .plabel{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#8a6412}
+.poolbox .pval{font-family:'Manrope',sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;color:var(--gold)}
+.featured .poolbox{background:rgba(239,212,142,.1);border-color:rgba(239,212,142,.3)}
+.featured .poolbox .plabel{color:rgba(239,212,142,.75)}
+.featured .poolbox .pval{color:var(--gold2)}
+
+/* bară animată pentru tombolele fără plafon de bilete */
+.ubar{height:8px;border-radius:99px;overflow:hidden;position:relative;margin:14px 0 7px;background:#e4ddd1}
+.ubar:after{content:'';position:absolute;inset:0;border-radius:99px;
+  background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold2) 9px,var(--gold) 18px);
+  background-size:200px 100%;animation:ubarmove 2s linear infinite}
+.featured .ubar{background:rgba(255,255,255,.12)}
+@keyframes ubarmove{0%{background-position:0 0}100%{background-position:200px 0}}
+.ubarcopy{font-size:11.5px;color:var(--muted);text-align:center}
+.featured .ubarcopy{color:rgba(255,255,255,.5)}
+
+/* codurile promo nu se mai lipesc de butonul de cumpărare */
+.promos{margin-bottom:18px}
+.inschips{margin-bottom:16px}
+
+/* Butonul spre instante, sub cel de cumpărare */
+.cta.instcta{margin-top:10px;width:100%;background:linear-gradient(145deg,#c9952d,#e7c879);color:#17130c;border:0}
+.featured .cta.instcta{background:transparent;border:1px solid rgba(242,211,143,.55);color:#f2d38f}
+.inschip{font-size:12px}
+.featured .inschip{color:#f2d38f;border-color:rgba(242,211,143,.35);background:rgba(242,211,143,.08)}
+
+.acctbtn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.acctbtn .av{width:22px;height:22px;border-radius:50%;background:#29251e;color:#e7c774;display:grid;place-items:center;font-size:11px;font-weight:900}
+.acctbtn b{color:#f0d08a}
+@media(max-width:620px){.navcta.acctbtn{display:inline-flex;padding:7px 11px;font-size:12px;gap:6px}.acctbtn .lbl{display:none}}
+
+/* Fereastra „Ai bilete?” */
+button.cta{cursor:pointer;font-family:inherit}
+.instmodal{position:fixed;inset:0;z-index:200;background:rgba(16,16,16,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.instmodal.open{display:flex}
+.instbox{position:relative;background:#fff;color:#101010;border-radius:28px;padding:28px 24px 22px;width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow-y:auto;box-shadow:0 30px 90px rgba(0,0,0,.25)}
+.instbox h3{font:800 25px/1.12 'Manrope',sans-serif;letter-spacing:-.03em;margin:10px 0 6px;padding-right:30px}
+.instname{font-size:13px;color:#706d67;margin-bottom:16px}
+.instx{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid #e7e0d5;background:#fff;cursor:pointer;font-size:14px;color:#706d67}
+.inststeps{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.inststeps li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:#f7f4ed;border:1px solid #e7e0d5;border-radius:16px;padding:12px;font-size:14px;line-height:1.5}
+.inststeps li span{font-size:18px;line-height:22px;text-align:center}
+.instbtn{display:flex;align-items:center;justify-content:center;width:100%;padding:15px 18px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;margin-top:10px;text-align:center}
+.instbtn.yes{background:linear-gradient(145deg,#c9952d,#e7c879);color:#17130c}
+.instbtn.no{background:#101010;color:#fff}
+.instsupport{margin-top:16px;font-size:13px;color:#706d67;text-align:center;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.instsupport a{color:#101010;font-weight:800;border:1px solid #e7e0d5;border-radius:999px;padding:6px 14px;text-decoration:none}
+.instbox:focus{outline:none}
+.instbtn:focus-visible,.instx:focus-visible,.instsupport a:focus-visible{outline:2px solid #c9962d;outline-offset:2px}
+
+/* Etichetă deasupra listelor de coduri promo / premii instant */
+.blocklabel{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);margin:16px 0 8px}
+.featured .blocklabel{color:rgba(255,255,255,.5)}
+.promos,.inschips{margin-top:0}
 </style>
 </head>
 <body>
-<nav class="nav">
-  <div class="shell navin">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/icon-192.png" alt="Giveaways logo">
-      <span>GIVEAWAYS<small>INSTANT PRIZES</small></span>
-    </a>
-    <div class="navright">
-      <a class="navlink" href="/">← <span class="long">All </span>raffles</a>
-      <button class="user-chip" id="user-chip">Sign in</button>
-    </div>
-  </div>
-</nav>
-
-<main class="shell">
-  <header class="hero">
-    <div class="eyebrow">Instant Prizes</div>
-    <h1>Spin. <em>Win</em> instantly.</h1>
-    <p>Every prize is listed from the start and every draw is public. Your ticket number decides — no waiting for a draw date.</p>
-  </header>
-
-  <div class="tabs">
-    <button class="tab active" data-tab="play"    onclick="showTab('play')">Play</button>
-    <button class="tab"        data-tab="wheel"   onclick="showTab('wheel')" style="display:none">🎡 Wheel</button>
-    <button class="tab"        data-tab="wallet"  onclick="showTab('wallet')">Wallet</button>
-    <button class="tab"        data-tab="prizes"  onclick="showTab('prizes')">Prizes</button>
-    <button class="tab"        data-tab="winners" onclick="showTab('winners')">Winners</button>
-  </div>
-
-  <!-- ═══ PLAY ═══ -->
-  <section class="section active" id="sec-play">
-    <div id="play-list">
-      <button class="wheel-banner" id="wheel-banner" onclick="showTab('wheel')"></button>
-      <div class="card notifcard" id="notif-card" style="display:none"></div>
-      <div class="card" id="unsub-card" style="display:none"></div>
-      <div class="card">
-        <div class="card-title">Competitions</div>
-        <div class="card-sub">Pick a competition to see your spins.</div>
-        <div id="comp-list"><div class="empty">Loading…</div></div>
-      </div>
-    </div>
-    <div id="play-detail" style="display:none">
-      <button class="back-btn" onclick="backToList()">← All competitions</button>
-      <div class="playcard">
-        <div class="card-title" id="pd-name"></div>
-        <div class="card-sub" id="pd-sub"></div>
-        <div id="play-alert" class="alert"></div>
-        <div class="status-line" id="pd-status"></div>
-        <div class="slot-machine" id="slot-machine">
-          <div class="slot-bulbs" id="slot-bulbs"></div>
-          <button class="sound-btn" id="sound-btn" type="button" aria-pressed="false" aria-label="Sound" title="Sound on/off" onclick="toggleSound()">🔇</button>
-          <div class="slot-label">Your ticket number</div>
-          <div class="slot-display" id="slot-display"></div>
-        </div>
-        <div id="pd-result"></div>
-        <div id="pd-actions"></div>
-        <div class="note" id="pd-note"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ ROATA ═══ -->
-  <section class="section" id="sec-wheel">
-    <div class="wheel-switch" id="wheel-switch" style="display:none">
-      <button type="button" data-w="daily" class="active" onclick="setWheelMode('daily')">🎡 Daily Wheel</button>
-      <button type="button" data-w="gold" onclick="setWheelMode('gold')">⭐ Gold Wheel</button>
-    </div>
-    <div id="daily-block">
-    <div class="playcard">
-      <div class="card-title">Daily Wheel</div>
-      <div class="card-sub" id="wh-sub"></div>
-      <div id="wheel-alert" class="alert"></div>
-      <div class="status-line" id="wh-status"></div>
-      <div class="wheel-wrap"><div class="wheel-pointer"></div><canvas id="wheel-canvas"></canvas></div>
-      <div id="wh-result"></div>
-      <div id="wh-actions"></div>
-      <div class="note" id="wh-note"></div>
-    </div>
-    <div class="card" style="margin-top:16px">
-      <div class="card-title" style="font-size:22px">How it works</div>
-      <div id="wh-how"></div>
-    </div>
-    <div class="card" id="wh-history-card" style="display:none">
-      <div class="card-title" style="font-size:22px">Your spins</div>
-      <div id="wh-history"></div>
-    </div>
-    <div class="card">
-      <div class="card-title" style="font-size:22px">Latest wheel wins</div>
-      <div class="winnerwall" id="wh-wins"><div class="empty">Loading…</div></div>
-    </div>
-    </div>
-
-    <div id="gold-block" style="display:none">
-      <div class="playcard gold">
-        <div class="card-title">Gold Wheel</div>
-        <div class="card-sub" id="gw-sub"></div>
-        <div id="gold-alert" class="alert"></div>
-        <div class="status-line" id="gw-status"></div>
-        <div class="wheel-wrap gold"><div class="wheel-pointer"></div><canvas id="gold-canvas"></canvas></div>
-        <div id="gw-result"></div>
-        <div id="gw-actions"></div>
-        <div class="note" id="gw-note"></div>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <div class="card-title" style="font-size:22px">How it works</div>
-        <div id="gw-how"></div>
-      </div>
-      <div class="card">
-        <div class="card-title" style="font-size:22px">Latest Gold Wheel wins</div>
-        <div class="winnerwall" id="gw-wins"><div class="empty">Loading…</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ WALLET ═══ -->
-  <section class="section" id="sec-wallet">
-    <div id="wallet-out" class="card">
-      <div class="card-title">Your wallet</div>
-      <div class="card-sub">Sign in to see your credits.</div>
-      <button class="btn btn-gold btn-full" onclick="showTab('account')">Sign in or create account</button>
-    </div>
-    <div id="wallet-in" style="display:none">
-      <div class="wallet">
-        <div class="who" id="w-user"></div>
-        <div class="bal" id="w-bal">0</div>
-        <div class="val" id="w-val">credits</div>
-        <div class="rate">1 credit = £0.01</div>
-        <button class="withdraw" disabled>Withdraw<small>Coming soon</small></button>
-        <div class="wallet-info">
-          Use your credits for extra spins in any competition that accepts them.
-          Cash withdrawals are on the way — we'll announce it on our channels when they're available.
-        </div>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <div class="card-title" style="font-size:22px">History</div>
-        <div id="w-ledger"></div>
-      </div>
-      <div class="card">
-        <div class="card-title" style="font-size:22px">Account</div>
-        <div class="card-sub" id="acc-info"></div>
-        <div class="toggle-row"><span>🔔 Push notifications<br><small style="color:var(--muted)" id="acc-push-state"></small></span><span id="acc-push-btn"></span></div>
-        <label class="toggle-row" style="cursor:pointer"><span>📧 Email me when instant prizes open</span><input type="checkbox" id="acc-email" onchange="toggleEmailAlerts(this.checked)"></label>
-        <div class="phone-box">
-          <span>📱 Phone number <small style="color:var(--muted)">(optional)</small></span>
-          <div id="acc-phone-alert" class="alert"></div>
-          <div class="phone-row" style="margin-top:8px"><select id="acc-cc" aria-label="Country code"></select><input type="tel" id="acc-phone" placeholder="7700 900123" autocomplete="tel-national" inputmode="tel"></div>
-          <button class="btn btn-ghost btn-full" onclick="savePhoneFromAccount()">Save phone number</button>
-        </div>
-        <div class="break-box">
-          <span>⏸ Take a break <small style="color:var(--muted)">(self-exclusion)</small></span>
-          <div class="note" style="color:var(--muted);font-size:13px;margin-top:4px">Block your account for a while. You won't be able to spin or get spins, and we'll stop all notifications and emails. <b>It can't be undone before the end date.</b> It also blocks new accounts with the same email or phone.</div>
-          <div id="break-alert" class="alert"></div>
-          <select id="break-period" aria-label="Break length" style="margin-top:8px">
-            <option value="1">1 month</option>
-            <option value="2">2 months</option>
-            <option value="3">3 months</option>
-            <option value="0">Indefinitely (at least 6 months)</option>
-          </select>
-          <button class="btn btn-ghost btn-full" onclick="takeBreak()">Start my break</button>
-        </div>
-        <a class="btn btn-ghost btn-full" href="/privacy.html" style="text-decoration:none;margin-bottom:10px">Privacy policy</a>
-        <a class="btn btn-ghost btn-full" href="/" style="text-decoration:none">← Back to all raffles</a>
-        <button class="btn btn-ghost btn-full" style="margin-top:10px" onclick="signOut()">Sign out</button>
-        <button class="link-btn" style="display:block;margin:18px auto 0;color:var(--red)" onclick="deleteMyAccount()">Delete my account</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ CONT (login / înregistrare / username) ═══ -->
-  <section class="section" id="sec-account">
-    <div class="card" id="auth-card">
-      <div class="auth-switch">
-        <button id="sw-in" class="active" onclick="authMode('in')">Sign in</button>
-        <button id="sw-up" onclick="authMode('up')">Create account</button>
-      </div>
-      <div id="auth-alert" class="alert"></div>
-      <label for="a-email">Email</label>
-      <input type="email" id="a-email" autocomplete="email">
-      <label for="a-pass">Password</label>
-      <input type="password" id="a-pass" autocomplete="current-password" onkeydown="if(event.key==='Enter')authSubmit()">
-      <div id="up-hint" style="display:none;font-size:12px;color:var(--muted);margin-top:6px">At least 8 characters.</div>
-      <button class="btn btn-gold btn-full" id="auth-btn" onclick="authSubmit()">Sign in</button>
-      <button class="link-btn" id="forgot-btn" onclick="forgotPassword()">Forgot password?</button>
-    </div>
-
-    <div class="card" id="username-card" style="display:none">
-      <div class="card-title">One last step</div>
-      <div class="card-sub">Tell us your name exactly as it appears on Raffall.</div>
-      <div id="un-alert" class="alert"></div>
-      <label for="un-input">Your name on Raffall</label>
-      <input type="text" id="un-input" placeholder="e.g. James Walker" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <div class="warn-box">
-        ⚠️ <b>Use your Raffall <u>name</u>, not your username.</b><br>
-        On Raffall you have a username (e.g. <i>jwalker88</i>) and a name (e.g. <i>James Walker</i>). The entrants list of every competition shows your <b>name</b> — that's how we find your tickets, so type it exactly the same.<br>
-        That's how we recognise your tickets and pay your prizes. If it doesn't match, we can't find your entries.
-        You can't change it yourself later.
-      </div>
-      <label class="check"><input type="checkbox" id="un-confirm"> <span>I confirm this is my own name as shown on Raffall, and that I'm 18 or over. Read our <a href="/privacy.html" target="_blank">Privacy policy</a>.</span></label>
-      <label class="check"><input type="checkbox" id="un-email"> <span>Email me when instant prizes open and when there are special promotions. You can turn this off anytime.</span></label>
-      <label for="un-phone">Phone number <span style="font-weight:500">(optional)</span></label>
-      <div class="phone-row"><select id="un-cc" aria-label="Country code"></select><input type="tel" id="un-phone" placeholder="7700 900123" autocomplete="tel-national" inputmode="tel"></div>
-      <div class="note" style="color:var(--muted);font-size:12px;margin-top:6px">Helps us reach you quickly if you win. We never share it.</div>
-      <button class="btn btn-gold btn-full" onclick="saveUsername()">Save my Raffall name</button>
-    </div>
-
-    <div class="card" id="newpass-card" style="display:none">
-      <div class="card-title">Set a new password</div>
-      <div id="np-alert" class="alert"></div>
-      <label for="np-input">New password</label>
-      <input type="password" id="np-input" autocomplete="new-password">
-      <button class="btn btn-gold btn-full" onclick="saveNewPassword()">Save password</button>
-    </div>
-  </section>
-
-  <!-- ═══ PREMII ═══ -->
-  <section class="section" id="sec-prizes">
-    <div class="card">
-      <div class="card-title">Prize list</div>
-      <div class="card-sub">Every prize, the ticket number it sits on, and who has won it so far. Land on that number to win it.</div>
-      <select id="pr-comp" onchange="renderPrizes()"></select>
-      <div class="stats" id="pr-stats" style="margin-top:14px"></div>
-      <div id="pr-list"></div>
-    </div>
-  </section>
-
-  <!-- ═══ CÂȘTIGĂTORI ═══ -->
-  <section class="section" id="sec-winners">
-    <div class="card">
-      <div class="card-title">Latest winners</div>
-      <div class="card-sub">Every win, as it happens.</div>
-      <div class="winnerwall" id="win-list"><div class="empty">Loading…</div></div>
-    </div>
-  </section>
+<nav class="nav"><div class="shell navin"><a class="brand" href="#top"><img class="brand-logo" src="/icon-192.png" alt="Giveaways logo"><span>GIVEAWAYS</span></a><div class="navlinks"><a href="#raffles" data-i18n="nav_raffles">Raffles</a><a href="#how" data-i18n="nav_how">How it works</a><a href="#winners" data-i18n="nav_winners">Winners</a><a href="#community" data-i18n="nav_community">Community</a><a href="#faq" data-i18n="nav_faq">FAQ</a></div><div class="navright"><div class="langs"><button class="lang-btn active" data-lang="en">EN</button><button class="lang-btn" data-lang="ro">RO</button><button class="lang-btn" data-lang="it">IT</button></div><a class="navcta acctbtn" id="acct-btn" href="/play/?tab=account"><span>👤</span><span class="lbl">Sign in</span></a></div></div></nav>
+<div id="pwabanner"><span data-i18n-html="pwa_text"><b>Get the app</b> — install Giveaways on your home screen</span><button class="pbtn" onclick="showPWAModal()" data-i18n="pwa_install">Install</button><button class="pclose" onclick="dismissPWA()">✕</button></div>
+<main id="top">
+<section class="hero"><div class="shell herogrid"><div class="herocopy"><div class="eyebrow" data-i18n="hero_tag">Giveaways Community · UK</div><h1 data-i18n-html="hero_title">WIN MORE.<br><em>Even when</em><br>YOU DON'T.</h1><p class="lead" data-i18n="hero_lead">At other raffles you either win or lose. With us, you win either way — transparent draws, instant prizes and a community cashback pool.</p><div class="actions"><a class="cta primary" href="#raffles" data-i18n="hero_raffles">🎟️ View active raffles</a><a class="cta" href="/play/" data-i18n="hero_instant">Instant prizes ⚡</a></div><div class="trust"><span data-i18n="trust_1">Transparent draws</span><span data-i18n="trust_2">Real winners</span><span data-i18n="trust_3">Community cashback</span></div></div>
+<article class="featured" id="featured"></article></div></section>
+<section class="value"><div class="shell valuegrid"><div class="valuecard"><div class="valuenum">01</div><div><h3 data-i18n="value1_title">Main Draw</h3><p data-i18n="value1_text">Your ticket enters the advertised competition on Raffall.</p></div></div><div class="valuecard"><div class="valuenum">02</div><div><h3 data-i18n="value2_title">Instant Prizes</h3><p data-i18n="value2_text">Every competition comes with extra instant prizes — free for any ticket holder.</p></div></div><div class="valuecard"><div class="valuenum">03</div><div><h3 data-i18n="value3_title">Cashback Pool</h3><p data-i18n="value3_text">20% of the gross profit from every raffle goes into a shared pool, paid back at Christmas.</p></div></div></div></section>
+<section class="section white" id="raffles"><div class="shell"><div class="sectionhead"><div><div class="eyebrow" data-i18n="raffles_tag">Active now</div><h2 data-i18n="raffles_title">Live raffles.</h2></div><p data-i18n="raffles_text">Every raffle is drawn transparently. Watch it happen live on our Instant Win platform.</p></div><div class="cards" id="rafflegrid"><div class="empty" data-i18n="loading_competitions">Loading live competitions…</div></div></div></section>
+<section class="section" id="recentdraws" style="display:none"><div class="shell"><div class="sectionhead"><div><div class="eyebrow" data-i18n="rd_tag">Proof, not promises</div><h2 data-i18n="rd_title">Recent draws.</h2></div><p data-i18n="rd_text">Every finished competition and the person who won it.</p></div><div class="cards" id="recentgrid"></div></div></section>
+<section class="section dark" id="winners"><div class="shell"><div class="sectionhead"><div><div class="eyebrow" data-i18n="winners_tag">Hall of fame</div><h2 data-i18n="winners_title">Recent winners.</h2></div><p data-i18n="winners_text">Every winner, every prize. Full transparency — always.</p></div><div class="winners"><div class="winnerwall" id="winnerwall"></div><a class="cashback" href="https://docs.google.com/spreadsheets/d/e/2PACX-1vShJYg-6ogBou61TLOiC3MV78ZEgydS0d4XLbH23LNGpShEZj0VF3vzWBwu8_OrDCaM0Av8oXHmU2hI/pubhtml?gid=1728509083&single=true" target="_blank"><div><div class="eyebrow" style="color:#60470e" data-i18n="cashback_tag">Community benefit</div><h3>Cashback<br>Pool</h3><p data-i18n="cashback_text">20% of the gross profit from every raffle goes into a shared pool. At Christmas, that money comes back to players — proportionally to how many tickets each person bought. The more you play, the more you get back.</p></div><div class="cashbackbottom"><div class="big">20%</div><div class="cashbackcta" data-i18n="cashback_cta">View live leaderboard →</div></div></a></div></div></section>
+<section class="section" id="how"><div class="shell"><div class="sectionhead"><div><div class="eyebrow" data-i18n="how_tag">Simple process</div><h2 data-i18n="how_title">How it works.</h2></div></div><div class="how"><div class="step"><b>01</b><h3 data-i18n="how1_title">Buy tickets</h3><p data-i18n="how1_text">Buy tickets in any active raffle on Raffall.</p></div><div class="step"><b>02</b><h3 data-i18n="how2_title">Join the community</h3><p data-i18n="how2_text">Join us on Telegram or WhatsApp so you never miss a draw.</p></div><div class="step"><b>03</b><h3 data-i18n="how3_title">Enter instant draws</h3><p data-i18n="how3_text">If you have tickets, enter the instant prizes for free on our platform.</p></div><div class="step"><b>04</b><h3 data-i18n="how4_title">Watch live &amp; win</h3><p data-i18n="how4_text">Follow the transparent draw and see the winner announced.</p></div></div></div></section>
+<section class="section" id="community"><div class="shell"><div class="community"><div><div class="eyebrow" data-i18n="community_tag">Stay connected</div><h2 data-i18n-html="community_title">Join the community.</h2><p data-i18n="community_text">Get notified the moment a new draw opens. Don't miss your window.</p></div><div class="communitylinks"><a href="https://telegram.me/GiveawaysEn" target="_blank"><span style="display:block;color:#fff;font-size:13px;font-weight:800;margin:0" data-i18n="telegram_title">Telegram Channel</span><span data-i18n="telegram_text">Draw alerts · Winners · Updates</span></a><a href="https://whatsapp.com/channel/0029Vb8APJVBFLgQMkcBJJ3f" target="_blank"><span style="display:block;color:#fff;font-size:13px;font-weight:800;margin:0" data-i18n="whatsapp_title">WhatsApp Channel</span><span data-i18n="whatsapp_text">Announcements · Community updates</span></a></div></div></div></section>
+<section class="section white" id="faq"><div class="shell"><div class="sectionhead"><div><div class="eyebrow" data-i18n="faq_tag">Got questions?</div><h2 data-i18n="faq_title">FAQ</h2></div><p data-i18n="faq_intro">Everything you need to know before entering.</p></div><div class="faqwrap" id="faqwrap"></div></div></section>
 </main>
-
-<footer><div class="shell footerin"><span>© 2026 Giveaways Community · <a href="/privacy.html">Privacy</a> · <a href="#" onclick="showTab(me ? 'wallet' : 'account');return false">Take a break</a></span><a href="/">giveawayscommunity.com</a></div></footer>
-
-<div class="excluded" id="excluded-screen" hidden>
-  <div class="card">
-    <div class="eyebrow">Self-exclusion</div>
-    <h2>You're taking a break</h2>
-    <p id="excluded-until"></p>
-    <p>While your break is on, you can't spin or receive spins, and we won't send you notifications or emails. Prizes you already won will still be paid. Message us on Telegram @suportGiveaways if you're waiting for one.</p>
-    <p><b>Free, confidential help is available 24/7:</b></p>
-    <ul>
-      <li>National Gambling Helpline: <b>0808 8020 133</b> (<a href="https://www.gamcare.org.uk" target="_blank" rel="noopener">GamCare</a>)</li>
-      <li><a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware</a></li>
-      <li><a href="https://www.gamstop.co.uk" target="_blank" rel="noopener">GAMSTOP</a>: block yourself from all UK-licensed gambling websites and apps</li>
-    </ul>
-    <button class="btn btn-ghost btn-full" style="margin-top:18px" onclick="signOut()">Sign out</button>
-    <a class="btn btn-ghost btn-full" href="/" style="margin-top:10px;text-decoration:none">← giveawayscommunity.com</a>
-  </div>
-</div>
-
-<div class="mobilebar">
-  <a class="mtab" href="/"><span>⌂</span>Home</a>
-  <button class="mtab active" data-tab="play"    onclick="showTab('play')"><span>🎰</span>Play</button>
-  <button class="mtab"        data-tab="wheel"   onclick="showTab('wheel')" style="display:none"><span>🎡</span>Wheel</button>
-  <button class="mtab"        data-tab="wallet"  onclick="showTab('wallet')"><span>⭐</span>Wallet</button>
-  <button class="mtab"        data-tab="prizes"  onclick="showTab('prizes')"><span>💰</span>Prizes</button>
-  <button class="mtab"        data-tab="winners" onclick="showTab('winners')"><span>🏆</span>Winners</button>
-</div>
-
+<footer><div class="shell footerin"><span>© 2026 Giveaways Community</span><span data-i18n="footer_copy">UK Registered · All rights reserved</span></div></footer>
+<div class="mobilebar"><a href="#top"><span class="homeicon">⌂</span><span data-i18n="mobile_home">Home</span></a><a href="#raffles"><span class="homeicon">◫</span><span data-i18n="mobile_raffles">Raffles</span></a><a href="/play/"><span class="homeicon">⚡</span><span data-i18n="mobile_play">Play</span></a><a href="/play/?tab=wallet"><span class="homeicon">👤</span><span data-i18n="mobile_account">Account</span></a><a href="https://telegram.me/GiveawaysEn" target="_blank"><img class="channel-icon" src="https://cdn.simpleicons.org/telegram/FFFFFF" alt="Telegram"><span>Telegram</span></a></div>
+<div id="pwamodal"><div class="pwabox"><button class="pwaclose" onclick="closePWAModal()">✕</button><h3 data-i18n="pwa_title">Install the app</h3><p data-i18n="pwa_sub">Free, no App Store needed. Works like a native app.</p><div class="pwatabs"><button class="pwatab active" id="tab-ios" onclick="pwaTab('ios')">🍎 iPhone</button><button class="pwatab" id="tab-android" onclick="pwaTab('android')">🤖 Android</button></div><div id="pwa-ios"><div class="pwastep"><i>1</i><span data-i18n-html="pwa_ios1">Open this page in <b>Safari</b> (not Chrome)</span></div><div class="pwastep"><i>2</i><span data-i18n-html="pwa_ios2">Tap the <b>Share</b> button at the bottom of the screen</span></div><div class="pwastep"><i>3</i><span data-i18n-html="pwa_ios3">Scroll down and tap <b>Add to Home Screen</b></span></div><div class="pwastep"><i>4</i><span data-i18n-html="pwa_ios4">Tap <b>Add</b> — the Giveaways icon appears on your home screen</span></div></div><div id="pwa-android" style="display:none"><div class="pwastep"><i>1</i><span data-i18n-html="pwa_and1">Open this page in <b>Google Chrome</b> (not Samsung Browser)</span></div><div class="pwastep"><i>2</i><span data-i18n-html="pwa_and2">Tap the <b>three dots</b> menu in the top right corner</span></div><div class="pwastep"><i>3</i><span data-i18n-html="pwa_and3">Tap <b>Add to Home screen</b></span></div><div class="pwastep"><i>4</i><span data-i18n-html="pwa_and4">Tap <b>Add</b> — the Giveaways icon appears on your home screen</span></div></div></div></div>
+<div id="lightbox" onclick="closeLB(event)"><button class="lbx lbclose" onclick="closeLB(event,true)">✕</button><button class="lbx lbprev" onclick="navLB(event,-1)">‹</button><button class="lbx lbnext" onclick="navLB(event,1)">›</button><div id="lbcontent"></div><div class="lbcount"></div></div>
 <script>
-/* ═══ CONFIG ═══════════════════════════════════════════════════ */
+const API_URL='https://script.google.com/macros/s/AKfycbyvynrLAdL8hPnbHGfCKnyC8zGz_UFLA5XjC3zchONx-VDxwxALUQz-zOrCmu9lJ02N/exec';
+const LINKS={raffall:'https://raffall.com/giveaways_community',instant:'/play/',telegram:'https://telegram.me/GiveawaysEn',whatsapp:'https://whatsapp.com/channel/0029Vb8APJVBFLgQMkcBJJ3f',supportTelegram:'https://telegram.me/SuportGiveaways',supportWhatsApp:'https://wa.me/40756455748',email:'mailto:contact1.giveaways@gmail.com',telegramGroup:'https://telegram.me/+2vxJ82x8hh1iZWNk',whatsappGroup:'https://chat.whatsapp.com/DeddO55mXfvKhpCx1WkB2R'};
+/* ═══════════════════════════════════════════════════════════════
+   TRADUCERI — scrise pe baza textelor de pe site-ul care e online.
+   Acoperă toate cheile folosite în pagină (markup + JS).
+   ═══════════════════════════════════════════════════════════════ */
+const TR = {
+
+en: {
+  /* navigație */
+  nav_raffles:'Raffles', nav_how:'How it works', nav_winners:'Winners',
+  nav_community:'Community', nav_faq:'FAQ', nav_view:'View raffles',
+  mobile_home:'Home', mobile_raffles:'Raffles', mobile_play:'Play', mobile_account:'Account', acct_signin:'Sign in', acct_credits:'credits',
+
+  /* hero */
+  hero_tag:'Giveaways Community · UK',
+  hero_title:'WIN MORE.<br><em>Even when</em><br>YOU DON\'T.',
+  hero_lead:'At other raffles you either win or lose. With us, you win either way — transparent draws, instant prizes and a community cashback pool.',
+  hero_raffles:'🎟️ View active raffles',
+  hero_instant:'Instant prizes ⚡',
+  trust_1:'Transparent draws', trust_2:'Real winners', trust_3:'Community cashback',
+
+  /* cele trei moduri de câștig */
+  value1_title:'Main Draw',
+  value1_text:'Your ticket enters the advertised competition on Raffall.',
+  value2_title:'Instant Prizes',
+  value2_text:'Every competition comes with extra instant prizes — free for any ticket holder.',
+  value3_title:'Cashback Pool',
+  value3_text:'20% of the gross profit from every raffle goes into a shared pool, paid back at Christmas.',
+
+  /* secțiunea tombole */
+  raffles_tag:'Active now', raffles_title:'Live raffles.',
+  raffles_text:'Every raffle is drawn transparently. Watch it happen live on our Instant Win platform.',
+  loading_competitions:'Loading live competitions…',
+  no_comp:'No active raffles right now. Join our Telegram to be first to know when the next one launches.',
+
+  /* stări + countdown */
+  status_live:'Live', status_upcoming:'Opens soon', status_drawn:'Drawn',
+  featured_now:'Featured now', featured_next:'Opening next',
+  opens_in:'Opens in', draw_in:'Draw in', opens:'Opens', draw:'Draw',
+  local_time:'your local time', d:'d', h:'h', m:'m', s:'s',
+
+  /* detalii card */
+  competition:'Competition',
+  pool_desc:'Cash prize \u2014 one winner takes it.',
+  ticket_price:'Ticket price', per_ticket:'per ticket',
+  current_pool:'Current pool', tickets_sold_label:'Tickets sold',
+  tickets_sold:'tickets sold', sold_short:'sold', unlimited:'Unlimited entries',
+  instant_prizes:'instant prizes', uses_left:'left',
+  promo_codes:'Promo codes', instant_prizes_label:'Instant prizes', play_instant:'Play instant prizes',
+  iq_title:'Before you play',
+  iq_q:'Have you bought tickets for this competition on Raffall?',
+  iq_p1:'Instant prizes are only for people who bought tickets in <b>this</b> competition on Raffall.',
+  iq_p2:'Create your account with your <b>Raffall name</b> — the name shown in the entrants list (e.g. <i>James Walker</i>), not your username.',
+  iq_p3:'We update the buyer list every day at 1:00 PM UK time. If you can’t spin yet, you’re probably not on the list yet — come back after the update.',
+  iq_p4:'Problems? Message our support:',
+  iq_yes:'Yes, I have tickets — let me play',
+  iq_no:'Not yet — buy tickets first',
+  iq_close:'Close',
+  enter_comp:'Buy tickets', view_comp:'View on Raffall', view_result:'View result',
+
+  /* extrageri recente */
+  rd_tag:'Proof, not promises', rd_title:'Recent draws.',
+  rd_text:'Every finished competition and the person who won it.',
+  winner_lbl:'Winner', drawn_on:'Drawn',
+
+  /* câștigători + cashback */
+  winners_tag:'Hall of fame', winners_title:'Recent winners.',
+  winners_text:'Every winner, every prize. Full transparency — always.',
+  no_winners:'First winners coming soon',
+  cashback_tag:'Community benefit', cashback_cta:'View live leaderboard →',
+  cashback_text:'20% of the gross profit from every raffle goes into a shared pool. At Christmas, that money comes back to players — proportionally to how many tickets each person bought. The more you play, the more you get back.',
+
+  /* cum funcționează */
+  how_tag:'Simple process', how_title:'How it works.',
+  how1_title:'Buy tickets', how1_text:'Buy tickets in any active raffle on Raffall.',
+  how2_title:'Join the community', how2_text:'Join us on Telegram or WhatsApp so you never miss a draw.',
+  how3_title:'Enter instant draws', how3_text:'If you have tickets, enter the instant prizes for free on our platform.',
+  how4_title:'Watch live & win', how4_text:'Follow the transparent draw and see the winner announced.',
+
+  /* comunitate */
+  community_tag:'Stay connected', community_title:'Join the community.',
+  community_text:"Get notified the moment a new draw opens. Don't miss your window.",
+  telegram_title:'Telegram Channel', telegram_text:'Draw alerts · Winners · Updates',
+  whatsapp_title:'WhatsApp Channel', whatsapp_text:'Announcements · Community updates',
+
+  /* FAQ */
+  faq_tag:'Got questions?', faq_title:'FAQ',
+  faq_intro:'Everything you need to know before entering.',
+
+  /* PWA + notificări */
+  pwa_text:'<b>Get the app</b> — install Giveaways on your home screen',
+  pwa_install:'Install', pwa_title:'Install the app',
+  pwa_sub:'Free, no App Store needed. Works like a native app.',
+  pwa_ios1:'Open this page in <b>Safari</b> (not Chrome)',
+  pwa_ios2:'Tap the <b>Share</b> button at the bottom of the screen',
+  pwa_ios3:'Scroll down and tap <b>Add to Home Screen</b>',
+  pwa_ios4:'Tap <b>Add</b> — the Giveaways icon appears on your home screen',
+  pwa_and1:'Open this page in <b>Google Chrome</b> (not Samsung Browser)',
+  pwa_and2:'Tap the <b>three dots</b> menu in the top right corner',
+  pwa_and3:'Tap <b>Add to Home screen</b>',
+  pwa_and4:'Tap <b>Add</b> — the Giveaways icon appears on your home screen',
+  notif_text:'<b>Never miss an opening</b> — get notified when instant spins and promo codes go live',
+  notif_btn:'Enable notifications',
+  notif_on:"Notifications enabled! You'll hear from us first. 🦁",
+  notif_registering:'Registering…',
+  notif_fail:'Enabled, but registration failed — try reloading.',
+  notif_blocked:'Notifications blocked. Enable them in your browser settings.',
+  notif_unsupported:'Notifications are not supported in this browser.',
+
+  footer_copy:'UK Registered · All rights reserved',
+
+  faqs:[
+    {q:'How do I enter?',a:`Buy tickets at <a href="${LINKS.raffall}" target="_blank">raffall.com/giveaways_community</a>. To enter the instant prizes for free, create an account with your Raffall name (as it appears in the entrants list) on <a href="${LINKS.instant}">our platform</a>. Then follow us on <a href="${LINKS.telegram}" target="_blank">Telegram</a> or <a href="${LINKS.whatsapp}" target="_blank">WhatsApp</a> and turn on notifications.`},
+    {q:'How do instant prizes work?',a:`Every competition includes instant prizes on top of the main Raffall draw — free for any ticket holder. When we announce a draw on our channels, head to <a href="${LINKS.instant}">our platform</a>, register your Raffall username and watch the live draw. One entry per person per competition.`},
+    {q:'How quickly are prizes paid?',a:'All prizes are paid within 24 hours by bank transfer. We contact you directly.'},
+    {q:'Can I win more than one instant prize?',a:"No. Each participant can win one instant prize per competition. If you win, you're automatically removed from the following draws."},
+    {q:"What if the minimum ticket threshold isn't reached?",a:'The draw still happens. The winner receives 50% of the total ticket sales. If you buy a ticket, a draw will always take place.'},
+    {q:'How do I know the draws are fair?',a:'Both draws are fully transparent. The main prize is drawn automatically by Raffall. The instant prizes are drawn live on our platform, where anyone can watch in real time.'},
+    {q:'How do I contact you?',a:`Telegram <a href="${LINKS.supportTelegram}" target="_blank">@SuportGiveaways</a>, WhatsApp <a href="${LINKS.supportWhatsApp}" target="_blank">+40756455748</a>, email <a href="${LINKS.email}">contact1.giveaways@gmail.com</a>. Open chats: <a href="${LINKS.telegramGroup}" target="_blank">Telegram Group</a> · <a href="${LINKS.whatsappGroup}" target="_blank">WhatsApp Group</a>`}
+  ]
+},
+
+ro: {
+  nav_raffles:'Tombole', nav_how:'Cum funcționează', nav_winners:'Câștigători',
+  nav_community:'Comunitate', nav_faq:'Întrebări', nav_view:'Vezi tombolele',
+  mobile_home:'Acasă', mobile_raffles:'Tombole', mobile_play:'Joacă', mobile_account:'Cont', acct_signin:'Intră în cont', acct_credits:'credite',
+
+  hero_tag:'Giveaways Community · UK',
+  hero_title:'<span class="ro-title-line">CÂȘTIGĂ</span><span class="ro-title-line ro-title-second">MAI MULT.</span><em>Chiar și când pierzi.</em>',
+  hero_lead:'La alte tombole ori câștigi, ori pierzi. La noi câștigi oricum — extrageri transparente, premii instant și un pool de cashback pentru comunitate.',
+  hero_raffles:'🎟️ Vezi tombolele active',
+  hero_instant:'Premii instant ⚡',
+  trust_1:'Extrageri transparente', trust_2:'Câștigători reali', trust_3:'Cashback pentru comunitate',
+
+  value1_title:'Extragerea principală',
+  value1_text:'Biletul tău intră în competiția anunțată pe Raffall.',
+  value2_title:'Premii instant',
+  value2_text:'Fiecare competiție vine cu premii instant în plus — gratuit pentru oricine are bilet.',
+  value3_title:'Pool de cashback',
+  value3_text:'20% din profitul brut al fiecărei tombole merge într-un pool comun, împărțit de Crăciun.',
+
+  raffles_tag:'Active acum', raffles_title:'Tombole live.',
+  raffles_text:'Fiecare tombolă este extrasă transparent. Urmărește live pe platforma noastră Instant Win.',
+  loading_competitions:'Se încarcă competițiile…',
+  no_comp:'Nicio tombolă activă momentan. Intră pe Telegram ca să afli primul când se lansează următoarea.',
+
+  status_live:'Activă', status_upcoming:'Se deschide curând', status_drawn:'Extrasă',
+  featured_now:'În prim-plan', featured_next:'Următoarea',
+  opens_in:'Se deschide în', draw_in:'Extragere în', opens:'Se deschide', draw:'Extragere',
+  local_time:'ora ta locală', d:'z', h:'h', m:'m', s:'s',
+
+  competition:'Competiție',
+  pool_desc:'Premiu în bani — un singur câștigător.',
+  ticket_price:'Preț bilet', per_ticket:'pe bilet',
+  current_pool:'Pool curent', tickets_sold_label:'Bilete vândute',
+  tickets_sold:'bilete vândute', sold_short:'vândute', unlimited:'Intrări nelimitate',
+  instant_prizes:'premii instant', uses_left:'rămase',
+  promo_codes:'Coduri promo', instant_prizes_label:'Premii instant', play_instant:'Joacă premiile instant',
+  iq_title:'Înainte să joci',
+  iq_q:'Ai cumpărat bilete pe Raffall la această competiție?',
+  iq_p1:'Premiile instant sunt doar pentru cei care au cumpărat bilete pe Raffall la <b>această</b> competiție.',
+  iq_p2:'Fă-ți contul cu <b>numele de pe Raffall</b> — numele care apare în lista de participanți (ex: <i>James Walker</i>), nu username-ul.',
+  iq_p3:'Actualizăm lista de cumpărători zilnic la ora 13:00 UK (15:00 ora României). Dacă nu poți încă da spin, probabil nu ești încă în listă — revino după actualizare.',
+  iq_p4:'Ai probleme? Scrie-ne la suport:',
+  iq_yes:'Da, am bilete — vreau să joc',
+  iq_no:'Nu încă — cumpără bilete întâi',
+  iq_close:'Închide',
+  enter_comp:'Cumpără bilete', view_comp:'Vezi pe Raffall', view_result:'Vezi rezultatul',
+
+  rd_tag:'Dovezi, nu promisiuni', rd_title:'Extrageri recente.',
+  rd_text:'Fiecare competiție încheiată și cine a câștigat-o.',
+  winner_lbl:'Câștigător', drawn_on:'Extrasă',
+
+  winners_tag:'Hall of fame', winners_title:'Câștigători recenți.',
+  winners_text:'Fiecare câștigător, fiecare premiu. Transparență totală — mereu.',
+  no_winners:'Primii câștigători apar în curând',
+  cashback_tag:'Beneficiu pentru comunitate', cashback_cta:'Vezi clasamentul live →',
+  cashback_text:'20% din profitul brut al fiecărei tombole merge într-un pool comun. De Crăciun, acei bani se întorc la jucători — proporțional cu câte bilete a cumpărat fiecare. Cu cât joci mai mult, cu atât primești mai mult înapoi.',
+
+  how_tag:'Proces simplu', how_title:'Cum funcționează.',
+  how1_title:'Cumpără bilete', how1_text:'Cumpără bilete la orice tombolă activă pe Raffall.',
+  how2_title:'Intră în comunitate', how2_text:'Intră pe Telegram sau WhatsApp ca să nu ratezi nicio extragere.',
+  how3_title:'Înscrie-te la instant', how3_text:'Dacă ai bilete, înscrie-te gratuit la premiile instant pe platforma noastră.',
+  how4_title:'Urmărește live și câștigă', how4_text:'Urmărește extragerea transparentă și vezi cine câștigă.',
+
+  community_tag:'Rămâi conectat', community_title:'Intră în comunitate.',
+  community_text:'Fii notificat imediat ce se deschide o nouă extragere. Nu rata nicio șansă.',
+  telegram_title:'Canal Telegram', telegram_text:'Anunțuri extrageri · Câștigători · Noutăți',
+  whatsapp_title:'Canal WhatsApp', whatsapp_text:'Anunțuri · Noutăți din comunitate',
+
+  faq_tag:'Ai întrebări?', faq_title:'Întrebări frecvente',
+  faq_intro:'Tot ce trebuie să știi înainte să participi.',
+
+  pwa_text:'<b>Ia aplicația</b> — instalează Giveaways pe ecranul principal',
+  pwa_install:'Instalează', pwa_title:'Instalează aplicația',
+  pwa_sub:'Gratuit, fără App Store. Funcționează ca o aplicație reală.',
+  pwa_ios1:'Deschide pagina în <b>Safari</b> (nu Chrome)',
+  pwa_ios2:'Apasă butonul <b>Share</b> din partea de jos a ecranului',
+  pwa_ios3:'Derulează și apasă <b>Add to Home Screen</b>',
+  pwa_ios4:'Apasă <b>Add</b> — iconița Giveaways apare pe ecranul principal',
+  pwa_and1:'Deschide pagina în <b>Google Chrome</b> (nu Samsung Browser)',
+  pwa_and2:'Apasă meniul cu <b>trei puncte</b> din colțul dreapta sus',
+  pwa_and3:'Apasă <b>Add to Home screen</b>',
+  pwa_and4:'Apasă <b>Add</b> — iconița Giveaways apare pe ecranul principal',
+  notif_text:'<b>Nu rata nicio deschidere</b> — primești notificare când pornesc spin-urile și codurile promo',
+  notif_btn:'Activează notificările',
+  notif_on:'Notificări activate! Afli primul. 🦁',
+  notif_registering:'Se înregistrează…',
+  notif_fail:'Activate, dar înregistrarea a eșuat — reîncarcă pagina.',
+  notif_blocked:'Notificările sunt blocate. Activează-le din setările browserului.',
+  notif_unsupported:'Notificările nu sunt suportate în acest browser.',
+
+  footer_copy:'Înregistrat în UK · Toate drepturile rezervate',
+
+  faqs:[
+    {q:'Cum particip?',a:`Cumpără bilete pe <a href="${LINKS.raffall}" target="_blank">raffall.com/giveaways_community</a>. Pentru premiile instant, fă-ți cont cu numele tău de pe Raffall (cum apare în lista de participanți) pe <a href="${LINKS.instant}">platforma noastră</a>. Apoi urmărește-ne pe <a href="${LINKS.telegram}" target="_blank">Telegram</a> sau <a href="${LINKS.whatsapp}" target="_blank">WhatsApp</a> și activează notificările.`},
+    {q:'Cum funcționează premiile instant?',a:`Fiecare competiție include premii instant pe lângă extragerea principală de pe Raffall — gratuit pentru oricine are bilet. Când anunțăm o extragere pe canale, intri pe <a href="${LINKS.instant}">platforma noastră</a>, îți înregistrezi username-ul și urmărești extragerea live. O singură înscriere per persoană per competiție.`},
+    {q:'În cât timp sunt plătite premiile?',a:'Toate premiile sunt plătite în maximum 24 de ore prin transfer bancar. Te contactăm noi direct.'},
+    {q:'Pot câștiga mai mult de un premiu instant?',a:'Nu. Fiecare participant poate câștiga un singur premiu instant per competiție. Dacă ai câștigat, ești eliminat automat din extragerile următoare.'},
+    {q:'Ce se întâmplă dacă nu se atinge pragul minim de bilete?',a:'Extragerea are loc oricum. Câștigătorul primește 50% din totalul vânzărilor de bilete. Dacă ai cumpărat un bilet, extragerea se va face întotdeauna.'},
+    {q:'Cum știu că extragerile sunt corecte?',a:'Ambele extrageri sunt complet transparente. Premiul principal este extras automat de Raffall. Premiile instant sunt extrase live pe platforma noastră, unde oricine poate urmări în timp real.'},
+    {q:'Cum vă pot contacta?',a:`Telegram <a href="${LINKS.supportTelegram}" target="_blank">@SuportGiveaways</a>, WhatsApp <a href="${LINKS.supportWhatsApp}" target="_blank">+40756455748</a>, email <a href="${LINKS.email}">contact1.giveaways@gmail.com</a>. Chat-uri deschise: <a href="${LINKS.telegramGroup}" target="_blank">Grup Telegram</a> · <a href="${LINKS.whatsappGroup}" target="_blank">Grup WhatsApp</a>`}
+  ]
+},
+
+it: {
+  nav_raffles:'Lotterie', nav_how:'Come funziona', nav_winners:'Vincitori',
+  nav_community:'Comunità', nav_faq:'FAQ', nav_view:'Vedi le lotterie',
+  mobile_home:'Home', mobile_raffles:'Lotterie', mobile_play:'Gioca', mobile_account:'Account', acct_signin:'Accedi', acct_credits:'crediti',
+
+  hero_tag:'Giveaways Community · UK',
+  hero_title:'VINCI DI PIÙ.<br><em>Anche quando</em><br>PERDI.',
+  hero_lead:'Nelle altre lotterie o vinci o perdi. Da noi vinci comunque — estrazioni trasparenti, premi istantanei e un pool di cashback per la comunità.',
+  hero_raffles:'🎟️ Vedi le lotterie attive',
+  hero_instant:'Premi istantanei ⚡',
+  trust_1:'Estrazioni trasparenti', trust_2:'Vincitori reali', trust_3:'Cashback per la comunità',
+
+  value1_title:'Estrazione principale',
+  value1_text:'Il tuo biglietto partecipa alla competizione annunciata su Raffall.',
+  value2_title:'Premi istantanei',
+  value2_text:'Ogni competizione include premi istantanei extra — gratis per chi ha un biglietto.',
+  value3_title:'Pool di cashback',
+  value3_text:'Il 20% del profitto lordo di ogni lotteria va in un pool condiviso, distribuito a Natale.',
+
+  raffles_tag:'Attive ora', raffles_title:'Lotterie live.',
+  raffles_text:'Ogni lotteria viene estratta in modo trasparente. Guarda in diretta sulla nostra piattaforma Instant Win.',
+  loading_competitions:'Caricamento delle competizioni…',
+  no_comp:'Nessuna lotteria attiva al momento. Unisciti al nostro Telegram per essere il primo a saperlo.',
+
+  status_live:'Attiva', status_upcoming:'Apre presto', status_drawn:'Estratta',
+  featured_now:'In evidenza', featured_next:'La prossima',
+  opens_in:'Apre tra', draw_in:'Estrazione tra', opens:'Apre', draw:'Estrazione',
+  local_time:'ora locale', d:'g', h:'h', m:'m', s:'s',
+
+  competition:'Competizione',
+  pool_desc:'Premio in denaro — un solo vincitore.',
+  ticket_price:'Prezzo biglietto', per_ticket:'per biglietto',
+  current_pool:'Pool attuale', tickets_sold_label:'Biglietti venduti',
+  tickets_sold:'biglietti venduti', sold_short:'venduti', unlimited:'Partecipazioni illimitate',
+  instant_prizes:'premi istantanei', uses_left:'rimasti',
+  promo_codes:'Codici promo', instant_prizes_label:'Premi istantanei', play_instant:'Gioca i premi istantanei',
+  iq_title:'Prima di giocare',
+  iq_q:'Hai acquistato biglietti per questa competizione su Raffall?',
+  iq_p1:'I premi istantanei sono solo per chi ha acquistato biglietti per <b>questa</b> competizione su Raffall.',
+  iq_p2:'Crea il tuo account con il tuo <b>nome Raffall</b> — il nome che appare nella lista dei partecipanti (es. <i>James Walker</i>), non lo username.',
+  iq_p3:'Aggiorniamo la lista degli acquirenti ogni giorno alle 13:00 ora UK. Se non puoi ancora giocare, probabilmente non sei ancora nella lista — torna dopo l’aggiornamento.',
+  iq_p4:'Problemi? Scrivi al nostro supporto:',
+  iq_yes:'Sì, ho i biglietti — voglio giocare',
+  iq_no:'Non ancora — prima acquista i biglietti',
+  iq_close:'Chiudi',
+  enter_comp:'Acquista biglietti', view_comp:'Vedi su Raffall', view_result:'Vedi il risultato',
+
+  rd_tag:'Fatti, non promesse', rd_title:'Estrazioni recenti.',
+  rd_text:"Ogni competizione conclusa e chi l'ha vinta.",
+  winner_lbl:'Vincitore', drawn_on:'Estratta il',
+
+  winners_tag:'Hall of fame', winners_title:'Vincitori recenti.',
+  winners_text:'Ogni vincitore, ogni premio. Trasparenza totale — sempre.',
+  no_winners:'I primi vincitori arrivano presto',
+  cashback_tag:'Vantaggio per la comunità', cashback_cta:'Vedi la classifica live →',
+  cashback_text:'Il 20% del profitto lordo di ogni lotteria va in un pool condiviso. A Natale, quel denaro torna ai giocatori — in proporzione a quanti biglietti ha acquistato ciascuno. Più giochi, più ricevi indietro.',
+
+  how_tag:'Processo semplice', how_title:'Come funziona.',
+  how1_title:'Acquista biglietti', how1_text:'Acquista biglietti per qualsiasi lotteria attiva su Raffall.',
+  how2_title:'Unisciti alla comunità', how2_text:'Entra su Telegram o WhatsApp per non perdere nessuna estrazione.',
+  how3_title:'Partecipa agli instant', how3_text:'Se hai biglietti, partecipa gratis ai premi istantanei sulla nostra piattaforma.',
+  how4_title:'Guarda live e vinci', how4_text:"Segui l'estrazione trasparente e scopri il vincitore.",
+
+  community_tag:'Resta connesso', community_title:'Unisciti alla comunità.',
+  community_text:'Ricevi una notifica appena si apre una nuova estrazione. Non perdere la tua occasione.',
+  telegram_title:'Canale Telegram', telegram_text:'Avvisi estrazioni · Vincitori · Aggiornamenti',
+  whatsapp_title:'Canale WhatsApp', whatsapp_text:'Annunci · Aggiornamenti dalla comunità',
+
+  faq_tag:'Hai domande?', faq_title:'FAQ',
+  faq_intro:'Tutto quello che devi sapere prima di partecipare.',
+
+  pwa_text:"<b>Scarica l'app</b> — installa Giveaways sulla schermata Home",
+  pwa_install:'Installa', pwa_title:"Installa l'app",
+  pwa_sub:"Gratis, senza App Store. Funziona come un'app vera.",
+  pwa_ios1:'Apri questa pagina in <b>Safari</b> (non Chrome)',
+  pwa_ios2:'Tocca il pulsante <b>Condividi</b> in fondo allo schermo',
+  pwa_ios3:'Scorri e tocca <b>Aggiungi a Home</b>',
+  pwa_ios4:"Tocca <b>Aggiungi</b> — l'icona Giveaways appare sulla Home",
+  pwa_and1:'Apri questa pagina in <b>Google Chrome</b> (non Samsung Browser)',
+  pwa_and2:'Tocca il menu <b>tre puntini</b> in alto a destra',
+  pwa_and3:'Tocca <b>Aggiungi a schermata Home</b>',
+  pwa_and4:"Tocca <b>Aggiungi</b> — l'icona Giveaways appare sulla Home",
+  notif_text:'<b>Non perdere nessuna apertura</b> — ricevi una notifica quando partono gli spin e i codici promo',
+  notif_btn:'Attiva le notifiche',
+  notif_on:'Notifiche attive! Sarai il primo a saperlo. 🦁',
+  notif_registering:'Registrazione…',
+  notif_fail:'Attive, ma la registrazione non è riuscita — ricarica la pagina.',
+  notif_blocked:'Notifiche bloccate. Attivale dalle impostazioni del browser.',
+  notif_unsupported:'Le notifiche non sono supportate in questo browser.',
+
+  footer_copy:'Registrato nel Regno Unito · Tutti i diritti riservati',
+
+  faqs:[
+    {q:'Come posso partecipare?',a:`Acquista i biglietti su <a href="${LINKS.raffall}" target="_blank">raffall.com/giveaways_community</a>. Per i premi istantanei, crea un account con il tuo nome Raffall (come appare nella lista dei partecipanti) sulla <a href="${LINKS.instant}">nostra piattaforma</a>. Poi seguici su <a href="${LINKS.telegram}" target="_blank">Telegram</a> o <a href="${LINKS.whatsapp}" target="_blank">WhatsApp</a> e attiva le notifiche.`},
+    {q:'Come funzionano i premi istantanei?',a:`Ogni competizione include premi istantanei oltre all'estrazione principale su Raffall — gratis per chi ha un biglietto. Quando annunciamo un'estrazione sui nostri canali, vai sulla <a href="${LINKS.instant}">nostra piattaforma</a>, registra il tuo username e guarda l'estrazione in diretta. Una partecipazione per persona per competizione.`},
+    {q:'Quanto tempo serve per ricevere un premio?',a:'Tutti i premi vengono pagati entro 24 ore tramite bonifico bancario. Ti contattiamo direttamente.'},
+    {q:'Posso vincere più di un premio istantaneo?',a:'No. Ogni partecipante può vincere un solo premio istantaneo per competizione. Se vinci, vieni rimosso automaticamente dalle estrazioni successive.'},
+    {q:'Cosa succede se non viene raggiunta la soglia minima di biglietti?',a:"L'estrazione si svolge comunque. Il vincitore riceve il 50% del totale delle vendite. Se acquisti un biglietto, un'estrazione ci sarà sempre."},
+    {q:'Come faccio a sapere che le estrazioni sono corrette?',a:"Entrambe le estrazioni sono completamente trasparenti. Il premio principale viene estratto automaticamente da Raffall. I premi istantanei vengono estratti in diretta sulla nostra piattaforma, dove chiunque può assistere in tempo reale."},
+    {q:'Come posso contattarvi?',a:`Telegram <a href="${LINKS.supportTelegram}" target="_blank">@SuportGiveaways</a>, WhatsApp <a href="${LINKS.supportWhatsApp}" target="_blank">+40756455748</a>, email <a href="${LINKS.email}">contact1.giveaways@gmail.com</a>. Chat aperte: <a href="${LINKS.telegramGroup}" target="_blank">Gruppo Telegram</a> · <a href="${LINKS.whatsappGroup}" target="_blank">Gruppo WhatsApp</a>`}
+  ]
+}
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   GIVEAWAYS COMMUNITY — logica homepage
+   Design: V5. Funcționalitate: producție + Recent Draws.
+   Backend neschimbat (Google Apps Script).
+   ═══════════════════════════════════════════════════════════════ */
+
+const MAX_RECENT_DRAWS = 6;   // câte tombole extrase rămân pe pagină
+const MIN_SOLD_SHOWN   = 0;   // 0 = afișăm mereu nr. de bilete (ca pe site-ul live)
+
+let currentLang = localStorage.getItem('gw_lang') || 'en';
+let homeData = { raffles: [], winners: [] };
+
+const t    = k => (TR[currentLang] && TR[currentLang][k]) || TR.en[k] || k;
+const esc  = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initials = s => String(s || 'G').trim().split(/\s+/).slice(0,2).map(x => x[0]).join('').toUpperCase();
+
+/* Bani: 0.5 → £0.50, dar lasă în pace textele libere ("FREE", "£1,000 CASH") */
+function money(v){
+  if(v === undefined || v === null || v === '') return '—';
+  v = String(v).trim();
+  if(/^free$/i.test(v)) return 'FREE';
+  const bare = v.replace(/^[£€$]\s*/, '');
+  if(/^\d+(\.\d+)?$/.test(bare)){
+    const sym = /^[£€$]/.test(v) ? v[0] : '£';
+    const n = Number(bare);
+    // zecimale doar dacă suma le are: 0.5 → £0.50, dar 50 → £50
+    return sym + (Number.isInteger(n) ? String(n) : n.toFixed(2));
+  }
+  return /^[£€$]/.test(v) ? v : (/^\d/.test(v) ? '£' + v : v);
+}
+
+/* ── DATE DIN SUPABASE ───────────────────────────────────────────
+   Cheia anon e publică prin construcție. Regulile din baza de date
+   (RLS) lasă vizitatorii doar să CITEASCĂ, și doar tombolele publicate.
+   Apps Script rămâne doar pentru notificările push (saveFCMToken). */
 const SUPABASE_URL  = 'https://bgbsfufelueubbnxsdsy.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJnYnNmdWZlbHVldWJibnhzZHN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEyNzgwNDksImV4cCI6MjEwNjg1NDA0OX0.CU6Ka5jWd6xeh-jdlNaH8_IR3xGWcX3-oLdBsaWiR8s';
-/* Venit din linkul de confirmare din email? Citim adresa înainte ca
-   Supabase s-o curețe. Omul nu a apucat să se logheze: îl trimitem la
-   login, cu emailul completat, în loc să-i cerem direct username-ul. */
-const LINK_HASH = new URLSearchParams(location.hash.slice(1));
-const FROM_CONFIRM = LINK_HASH.get('type') === 'signup';
-const LINK_ERROR = LINK_HASH.get('error_description') || new URLSearchParams(location.search).get('error_description');
-let handlingConfirm = FROM_CONFIRM;
 
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
-const RAFFALL = 'https://raffall.com/giveaways_community';
-const LIST_UPDATE = 'every day at 1:00 PM UK time';   // când actualizezi lista de cumpărători
-const DEEP_COMP = parseInt(new URLSearchParams(location.search).get('c')) || null;   // ?c=ID de pe site
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-
-let session = null;   // sesiunea Supabase
-let me = null;        // profilul (username, credite)
-let comps = [], prizeCounts = {};
-let current = null, spinning = false;
-let mode = 'in';
-
-/* ═══ MESAJE ═══════════════════════════════════════════════════ */
-function showAlert(id, type, html){
-  const el = $(id); if(!el) return;
-  el.className = 'alert alert-' + type + ' show';
-  el.innerHTML = html;
-}
-const hideAlert = id => $(id) && $(id).classList.remove('show');
-
-const ERR = {
-  not_logged_in:        'Please sign in first.',
-  no_profile:           'Please set your Raffall name first.',
-  competition_not_active:'This competition is not open for spins right now.',
-  too_many_requests:    'Slow down a little — max 5 spins a minute. Try again in a moment.',
-  already_won:          "You've already won in this competition — congratulations! Winners can't spin again here.",
-  no_free_spins:        "You don't have any free spins left in this competition.",
-  credits_not_enabled:  "This competition doesn't accept credits.",
-  no_credit_spins:      "You've used all the credit spins allowed in this competition.",
-  not_enough_credits:   "You don't have enough credits for this spin.",
-  sold_out:             'All tickets in this competition have been drawn.',
-  username_taken:       'That name is already linked to another account. If it is yours, contact us on Telegram @suportGiveaways and we will sort it out.',
-  invalid_username:     'Your name must be 2–40 characters.',
-  invalid_phone:        "That phone number doesn't look right. Check the country and the number.",
-  self_excluded:        "Your account is on a break (self-exclusion). You can't play until it ends.",
-  invalid_period:       'Choose how long your break should be.',
-  profile_exists:       'Your Raffall name is already set.',
-  wheel_not_active:     'The wheel is resting right now. Check back soon!',
-  no_spins:             "You don't have any spins left on the wheel right now.",
-  wheel_empty:          'The wheel is being restocked. Please try again later.',
-  gold_not_active:      'The Gold Wheel is resting right now. Check back soon!',
-  gold_limit:           "You've reached today's Gold Wheel limit. Come back tomorrow!",
-  has_prizes:           "You've won prizes with this account, so it can't be deleted here. Message us on Telegram @suportGiveaways and we'll help."
-};
-function errText(e){
-  const m = (e && (e.message || e.error_description)) || String(e);
-  for(const k in ERR) if(m.includes(k)) return ERR[k];
-  if(/Failed to fetch|NetworkError/i.test(m)) return 'Connection problem. Check your internet and try again.';
-  if(/JWT|expired/i.test(m)) return 'Your session expired. Please sign in again.';
-  return 'Something went wrong. Please try again. <small style="opacity:.7">(' + esc(m) + ')</small>';
-}
-
-/* ═══ FORMAT ═══════════════════════════════════════════════════ */
-const nf = n => Number(n).toLocaleString('en-GB');
-function prizeText(p){
-  if(!p) return '';
-  if(p.label) return esc(p.label);
-  return p.kind === 'credits' ? `${nf(p.amount)} credits` : `£${Number(p.amount).toFixed(2).replace(/\.00$/, '')}`;
-}
-/* Biletul se afișează mereu cu 6 cifre, ca să nu trădeze câte bilete are competiția */
-const TICKET_DIGITS = 6;
-function ticketStr(t){
-  return String(t).padStart(TICKET_DIGITS, '0');
-}
-const ago = iso => {
-  const s = (Date.now() - new Date(iso)) / 1000;
-  if(s < 60) return 'just now';
-  if(s < 3600) return Math.floor(s / 60) + ' min ago';
-  if(s < 86400) return Math.floor(s / 3600) + ' h ago';
-  return new Date(iso).toLocaleDateString('en-GB', { day:'numeric', month:'short' });
-};
-
-/* ═══ TABS ═════════════════════════════════════════════════════ */
-function showTab(name){
-  if(name === 'account' && me && $('newpass-card').style.display !== 'block') name = 'wallet';
-  document.querySelectorAll('.tab, .mtab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-  document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + name));
-  if(name === 'wallet')  renderWallet();
-  if(name === 'prizes')  renderPrizes();
-  if(name === 'winners') renderWinners();
-  if(name === 'wheel')   renderWheelTab();
-  window.scrollTo({ top:0, behavior:'smooth' });
-}
-
-/* ═══ CONT ═════════════════════════════════════════════════════ */
-function authMode(m){
-  mode = m;
-  $('sw-in').classList.toggle('active', m === 'in');
-  $('sw-up').classList.toggle('active', m === 'up');
-  $('auth-btn').textContent = m === 'in' ? 'Sign in' : 'Create account';
-  $('a-pass').autocomplete = m === 'in' ? 'current-password' : 'new-password';
-  $('up-hint').style.display = m === 'up' ? 'block' : 'none';
-  $('forgot-btn').style.display = m === 'in' ? 'inline' : 'none';
-  hideAlert('auth-alert');
-}
-const redirectURL = () => location.origin + location.pathname;
-
-async function authSubmit(){
-  const email = $('a-email').value.trim(), password = $('a-pass').value;
-  if(!email || !password) return showAlert('auth-alert','error','Enter your email and password.');
-  $('auth-btn').disabled = true;
-  if(mode === 'in'){
-    const { error } = await sb.auth.signInWithPassword({ email, password });
-    $('auth-btn').disabled = false;
-    if(error){
-      return showAlert('auth-alert','error',
-        /confirm/i.test(error.message) ? 'Please confirm your email first — check your inbox (and spam folder) for our link.' :
-        /invalid/i.test(error.message) ? 'Wrong email or password.' : esc(error.message));
-    }
-    $('a-pass').value = '';
-  } else {
-    if(password.length < 8){ $('auth-btn').disabled = false; return showAlert('auth-alert','error','Password must be at least 8 characters.'); }
-    const { data, error } = await sb.auth.signUp({ email, password, options:{ emailRedirectTo: redirectURL() } });
-    $('auth-btn').disabled = false;
-    if(error) return showAlert('auth-alert','error', /already/i.test(error.message) ? 'This email already has an account. Sign in instead.' : esc(error.message));
-    $('a-pass').value = '';
-    if(!data.session){
-      showAlert('auth-alert','success',`📧 Almost there! We sent a confirmation link to <b>${esc(email)}</b>. Open it to activate your account, then sign in. Check your spam folder too.`);
-      authMode('in');
-      $('auth-alert').classList.add('show');
-    }
-  }
-}
-async function forgotPassword(){
-  const email = $('a-email').value.trim();
-  if(!email) return showAlert('auth-alert','error','Type your email above first, then tap "Forgot password?".');
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: redirectURL() });
-  if(error) return showAlert('auth-alert','error', esc(error.message));
-  showAlert('auth-alert','success','📧 If an account exists for that email, we sent a link to reset your password.');
-}
-async function saveNewPassword(){
-  const p = $('np-input').value;
-  if(p.length < 8) return showAlert('np-alert','error','Password must be at least 8 characters.');
-  const { error } = await sb.auth.updateUser({ password: p });
-  if(error) return showAlert('np-alert','error', esc(error.message));
-  $('np-input').value = '';
-  $('newpass-card').style.display = 'none';
-  await refreshUser();
-  showTab(me ? 'play' : 'account');
-}
-/* ═══ TELEFON (opțional) + FUS ORAR ════════════════════════════ */
-const COUNTRIES = [
-  ['GB','United Kingdom','44'],['IE','Ireland','353'],['RO','Romania','40'],['IT','Italy','39'],['ES','Spain','34'],
-  ['PT','Portugal','351'],['FR','France','33'],['DE','Germany','49'],['NL','Netherlands','31'],['BE','Belgium','32'],
-  ['AT','Austria','43'],['CH','Switzerland','41'],['PL','Poland','48'],['CZ','Czechia','420'],['HU','Hungary','36'],
-  ['BG','Bulgaria','359'],['GR','Greece','30'],['MD','Moldova','373'],['SE','Sweden','46'],['NO','Norway','47'],
-  ['DK','Denmark','45'],['FI','Finland','358'],['MT','Malta','356'],['CY','Cyprus','357'],['HR','Croatia','385'],
-  ['RS','Serbia','381'],['TR','Turkey','90'],['US','United States','1'],['CA','Canada','1'],['AU','Australia','61'],
-  ['NZ','New Zealand','64'],['ZA','South Africa','27'],['NG','Nigeria','234'],['KE','Kenya','254'],['GH','Ghana','233'],
-  ['AE','UAE','971'],['IN','India','91'],['PK','Pakistan','92'],['PH','Philippines','63'],['MY','Malaysia','60'],
-  ['SG','Singapore','65'],['BR','Brazil','55'],['MX','Mexico','52']
-];
-const TZ_COUNTRY = { 'Europe/London':'GB','Europe/Dublin':'IE','Europe/Bucharest':'RO','Europe/Rome':'IT','Europe/Madrid':'ES',
-  'Europe/Lisbon':'PT','Europe/Paris':'FR','Europe/Berlin':'DE','Europe/Amsterdam':'NL','Europe/Brussels':'BE','Europe/Vienna':'AT',
-  'Europe/Zurich':'CH','Europe/Warsaw':'PL','Europe/Prague':'CZ','Europe/Budapest':'HU','Europe/Sofia':'BG','Europe/Athens':'GR',
-  'Europe/Chisinau':'MD','Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK','Europe/Helsinki':'FI','Europe/Malta':'MT',
-  'Asia/Nicosia':'CY','Europe/Zagreb':'HR','Europe/Belgrade':'RS','Europe/Istanbul':'TR','Australia/Sydney':'AU','Australia/Melbourne':'AU',
-  'Pacific/Auckland':'NZ','Africa/Johannesburg':'ZA','Africa/Lagos':'NG','Africa/Nairobi':'KE','Africa/Accra':'GH','Asia/Dubai':'AE',
-  'Asia/Kolkata':'IN','Asia/Karachi':'PK','Asia/Manila':'PH','Asia/Kuala_Lumpur':'MY','Asia/Singapore':'SG','America/Sao_Paulo':'BR',
-  'America/Mexico_City':'MX','America/Toronto':'CA','America/Vancouver':'CA' };
-const myTimezone = () => { try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){ return ''; } };
-function guessCountry(){
-  const tz = myTimezone();
-  if(TZ_COUNTRY[tz]) return TZ_COUNTRY[tz];
-  if(/^America\//.test(tz)) return 'US';
-  if(/^Australia\//.test(tz)) return 'AU';
-  return 'GB';
-}
-function fillCountrySelect(id, pick){
-  const el = $(id); if(!el) return;
-  if(!el.options.length) el.innerHTML = COUNTRIES.map(([c, n, d]) => `<option value="${c}">+${d} ${n}</option>`).join('');
-  el.value = pick || guessCountry();
-}
-/* Numărul în format internațional (+44…). null = gol, false = invalid */
-function buildPhone(ccId, inputId){
-  const raw = $(inputId).value.trim();
-  if(!raw) return null;
-  let digits = raw.replace(/[^0-9+]/g, '');
-  if(digits.startsWith('00')) digits = '+' + digits.slice(2);
-  let full;
-  if(digits.startsWith('+')) full = '+' + digits.slice(1).replace(/\D/g, '');
-  else {
-    const c = COUNTRIES.find(x => x[0] === $(ccId).value) || COUNTRIES[0];
-    let nat = digits.replace(/\D/g, '');
-    if(c[0] !== 'IT') nat = nat.replace(/^0+/, '');   // 07700… → 7700…
-    full = '+' + c[2] + nat;
-  }
-  return /^\+[1-9][0-9]{6,14}$/.test(full) ? full : false;
-}
-/* Țara după prefix (dacă omul a scris direct +40…); la prefixe comune păstrăm alegerea lui */
-function countryFor(phone, picked){
-  const pc = COUNTRIES.find(x => x[0] === picked);
-  if(pc && phone.startsWith('+' + pc[2])) return picked;
-  const m = COUNTRIES.filter(x => phone.startsWith('+' + x[2])).sort((a, b) => b[2].length - a[2].length)[0];
-  return m ? m[0] : picked;
-}
-async function savePhone(ccId, inputId){
-  const phone = buildPhone(ccId, inputId);
-  if(phone === false) return { error:'invalid' };
-  if(phone) $(ccId).value = countryFor(phone, $(ccId).value);
-  const { error } = await sb.rpc('set_my_phone', { p_country: $(ccId).value, p_phone: phone || '' });
-  return { error, phone };
-}
-async function savePhoneFromAccount(){
-  hideAlert('acc-phone-alert');
-  const r = await savePhone('acc-cc', 'acc-phone');
-  if(r.error === 'invalid') return showAlert('acc-phone-alert','error','That phone number doesn\'t look right. Check the country and the number.');
-  if(r.error) return showAlert('acc-phone-alert','error', errText(r.error));
-  if(me){ me.phone = r.phone || null; me.phone_country = r.phone ? $('acc-cc').value : null; }
-  if(r.phone) $('acc-phone').value = r.phone;
-  showAlert('acc-phone-alert','success', r.phone ? 'Phone number saved.' : 'Phone number removed.');
-}
-/* ═══ AUTOEXCLUDERE ═══════════════════════════════════════════ */
-let exclusion = null;
-async function checkExclusion(){
-  exclusion = null;
-  if(session){
-    const { data, error } = await sb.rpc('get_my_exclusion');
-    if(!error && data && data.excluded) exclusion = data;
-  }
-  const scr = $('excluded-screen');
-  scr.hidden = !exclusion;
-  document.body.style.overflow = exclusion ? 'hidden' : '';
-  if(exclusion){
-    $('excluded-until').innerHTML = exclusion.indefinite
-      ? 'Your account is self-excluded <b>indefinitely</b>. After at least 6 months you can ask us to reopen it.'
-      : `Your account is self-excluded until <b>${new Date(exclusion.until).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric', timeZone:'Europe/London' })}</b>.`;
-  }
-}
-async function takeBreak(){
-  hideAlert('break-alert');
-  const m = parseInt($('break-period').value);
-  const label = m === 0 ? 'indefinitely (at least 6 months)' : m === 1 ? 'for 1 month' : `for ${m} months`;
-  if(!confirm(`Start a break ${label}?\n\nYou won't be able to spin or get spins, and we'll stop all notifications and emails.`)) return;
-  if(!confirm('Are you sure? This can\'t be undone before the end date.')) return;
-  const { error } = await sb.rpc('self_exclude', { p_months: m });
-  if(error) return showAlert('break-alert','error', errText(error));
-  await checkExclusion();
-}
-
-/* Fusul orar se salvează singur, ca să trimitem notificări la ore potrivite */
-function syncTimezone(){
-  const tz = myTimezone();
-  if(me && tz && me.timezone !== tz) sb.rpc('set_my_timezone', { p_tz: tz }).then(({ error }) => { if(!error) me.timezone = tz; });
-}
-
-async function saveUsername(){
-  const raw = $('un-input').value.trim().replace(/^@+/, '').trim();
-  if(raw.length < 2) return showAlert('un-alert','error','Enter your name as it appears on Raffall.');
-  if(!$('un-confirm').checked) return showAlert('un-alert','error','Please tick the box to confirm it is your own Raffall name.');
-  if(buildPhone('un-cc', 'un-phone') === false) return showAlert('un-alert','error','That phone number doesn\'t look right. Check the country and the number, or leave it empty.');
-  if(!confirm(`Your name on Raffall is "${raw}"?\n\nIt must match the entrants list on Raffall exactly — your name, not your username. You can't change it later.`)) return;
-  const { error } = await sb.rpc('create_profile', { p_username: raw });
-  if(error) return showAlert('un-alert','error', errText(error));
-  if($('un-email').checked) await sb.rpc('set_email_alerts', { p_on: true });
-  if($('un-phone').value.trim()) await savePhone('un-cc', 'un-phone');
-  await refreshUser();
-  await loadWheel();
-  if(wheelInfo && wheelInfo.active && wheelInfo.spins_left > 0 && !current) return showTab('wheel');
-  showTab('play');
-  if(current) openComp(current.id);
-}
-async function signOut(){
-  await sb.auth.signOut();
-  me = null; session = null; exclusion = null;
-  $('excluded-screen').hidden = true; document.body.style.overflow = '';
-  renderChip();
-  showTab('play');
-  if(current) openComp(current.id);
-}
-
-async function deleteMyAccount(){
-  if(!me) return;
-  const msg = `Delete your account "${me.username}"?\n\n`
-    + `This permanently removes your account, your ${nf(me.credits)} credits and your spin history. `
-
-    + `This cannot be undone.`;
-  if(!confirm(msg)) return;
-  const typed = prompt('To confirm, type DELETE in capital letters:');
-  if(typed === null) return;
-  if(typed.trim() !== 'DELETE') return alert('Account not deleted — you didn\'t type DELETE.');
-  const { error } = await sb.rpc('delete_my_account');
-  if(error) return alert(errText(error));
-  await sb.auth.signOut({ scope: 'local' });
-  me = null; session = null;
-  renderChip();
-  await refreshUser();
-  showTab('play');
-  alert('Your account has been deleted.');
-}
-
-/* Starea contului: fără sesiune → login; sesiune fără profil → username */
-async function refreshUser(){
-  const { data } = await sb.auth.getSession();
-  session = data.session;
-  me = null;
-  if(session){
-    const { data: prof } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
-    me = prof || null;
-  }
-  $('auth-card').style.display = session ? 'none' : 'block';
-  $('username-card').style.display = (session && !me) ? 'block' : 'none';
-  if(session && !me) fillCountrySelect('un-cc');
-  await checkExclusion();
-  if(me && !exclusion) syncTimezone();
-  renderChip();
-  if(me && !exclusion && pushGranted()) getPushToken().then(savePushToken);
-  renderNotifCard();
-}
-function renderChip(){
-  const chip = $('user-chip');
-  if(me) chip.innerHTML = `<span><b>${nf(me.credits)}</b> credits</span><span class="av">${esc(me.username.slice(0,1).toUpperCase())}</span>`;
-  else if(session) chip.textContent = 'Finish sign-up';
-  else chip.textContent = 'Sign in';
-  chip.onclick = () => showTab(me ? 'wallet' : 'account');
-}
-
-/* ═══ COMPETIȚII ═══════════════════════════════════════════════ */
-
-/* Supabase dă maxim 1.000 de rânduri pe cerere: luăm totul, pagină cu pagină */
-async function fetchAll(make){
-  let out = [];
-  for(let from = 0; ; from += 1000){
-    const { data, error } = await make().range(from, from + 999);
-    if(error) return { data: out.length ? out : null, error };
-    out = out.concat(data || []);
-    if(!data || data.length < 1000) return { data: out, error: null };
-  }
-}
-/* Doar coloanele publice. Totalul de bilete nu se mai citește public. */
-const COMP_COLS = 'id,name,status,access,raffall_link,closes_at,created_at';
-async function loadComps(){
-  const [c, p] = await Promise.all([
-    sb.from('instant_competitions').select(COMP_COLS).in('status', ['active','paused']).order('created_at', { ascending:false }),
-    fetchAll(() => sb.from('instant_prizes').select('competition_id,won_by').order('id'))
-  ]);
-  if(c.error){ $('comp-list').innerHTML = `<div class="empty">${errText(c.error)}</div>`; return; }
-  comps = c.data;
-  prizeCounts = {};
-  (p.data || []).forEach(x => {
-    const k = x.competition_id;
-    prizeCounts[k] = prizeCounts[k] || { total:0, won:0 };
-    prizeCounts[k].total++;
-    if(x.won_by) prizeCounts[k].won++;
+async function sbGet(path){
+  const r = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
+    headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON }
   });
-  renderComps();
-  fillPrizeSelect();
+  if(!r.ok) throw new Error('Supabase ' + r.status);
+  return r.json();
 }
-/* „Open until 14:30” — în ora telefonului vizitatorului */
-const fmtClock = iso => new Date(iso).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
-function closesPill(c){
-  if(c.status !== 'active' || !c.closes_at) return '';
-  const left = Math.round((new Date(c.closes_at) - Date.now()) / 60000);
-  if(left <= 0) return '<span class="pill pill-paused">Closing…</span>';
-  return `<span class="pill pill-time">⏱ Open until ${fmtClock(c.closes_at)}${left <= 90 ? ` · ${left} min left` : ''}</span>`;
+/* Rândurile din Supabase → forma pe care o folosește restul paginii */
+const raffleFromRow = x => ({
+  id: x.id, name: x.name, type: x.type, price: x.price ?? '', link: x.link ?? '',
+  pool: Number(x.pool) || 0, fixedPrize: x.description ?? '',
+  sold: x.sold || 0, total: x.total || 0, instants: x.instants ?? '', hasInstants: !!x.has_instants,
+  promos: Array.isArray(x.promos) ? x.promos : [],
+  coverImage: x.cover_image ?? '', images: Array.isArray(x.images) ? x.images : [],
+  opensAt: x.opens_at || '', drawDate: x.draw_date || '',
+  order: x.display_order || 999, createdAt: x.created_at, draft: !!x.draft
+});
+const winnerFromRow = x => ({
+  id: x.id, username: x.username, prize: x.prize, raffle: x.raffle_name ?? '', date: x.won_at
+});
+async function loadRaffles(){
+  return (await sbGet('raffles?select=*&draft=eq.false&order=display_order.asc,id.asc')).map(raffleFromRow);
 }
-function statusPill(s){
-  return s === 'active' ? '<span class="pill pill-live">● Live</span>'
-       : s === 'paused' ? '<span class="pill pill-paused">Paused</span>'
-       : '<span class="pill pill-closed">Ended</span>';
-}
-function renderComps(){
-  const order = { active:0, paused:1, closed:2 };
-  const list = comps.slice().sort((a,b) => (order[a.status] ?? 3) - (order[b.status] ?? 3));
-  if(!list.length){ $('comp-list').innerHTML = '<div class="empty">No competitions right now. Follow our channels to hear about the next one.</div>'; return; }
-  $('comp-list').innerHTML = list.map(c => {
-    const pc = prizeCounts[c.id] || { total:0, won:0 };
-    const left = pc.total - pc.won;
-    const pct = pc.total ? Math.round(pc.won / pc.total * 100) : 0;
-    return `<button class="comp" onclick="openComp(${c.id})">
-      <div class="comp-icon">${c.status === 'closed' ? '🏁' : '🎰'}</div>
-      <div class="comp-main">
-        <div class="comp-name">${esc(c.name)}</div>
-        <div class="comp-sub">${statusPill(c.status)}${closesPill(c)}${left} of ${pc.total} prizes left</div>
-        <div class="bar"><i style="width:${pct}%"></i></div>
-      </div>
-    </button>`;
-  }).join('');
-}
-function backToList(){
-  current = null;
-  $('play-detail').style.display = 'none';
-  $('play-list').style.display = 'block';
-  loadComps();
-}
-/* ═══ SLOT CU ROLE ═════════════════════════════════════════════
-   Rezultatul vine de pe server (perform_draw). Rolele doar îl arată. */
-let soundOn = false, audioCtx = null;
-try{ soundOn = localStorage.getItem('ip_sound') === '1'; }catch(e){}
-function syncSoundBtn(){
-  const b = $('sound-btn'); if(!b) return;
-  b.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
-  b.textContent = soundOn ? '🔊' : '🔇';
-}
-function toggleSound(){
-  soundOn = !soundOn;
-  try{ localStorage.setItem('ip_sound', soundOn ? '1' : '0'); }catch(e){}
-  if(soundOn) ensureAudio();
-  syncSoundBtn();
-}
-function ensureAudio(){
-  if(audioCtx) return audioCtx;
-  try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ audioCtx = null; }
-  return audioCtx;
-}
-function beep(freq, dur, type, vol){
-  if(!soundOn || !ensureAudio()) return;
+/* Competițiile de instante legate de tombole: raffle_id → id competiție.
+   Ciornele nu vin (RLS), deci butonul apare doar după ce o activezi. */
+async function loadInstantLinks(){
   try{
-    if(audioCtx.state === 'suspended') audioCtx.resume();
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type = type || 'square'; o.frequency.value = freq; g.gain.value = vol || .04;
-    g.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime + dur);
-    o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
-  }catch(e){}
+    const rows = await sbGet('instant_competitions?select=id,raffle_id,status&raffle_id=not.is.null');
+    return Object.fromEntries(rows.filter(x => x.status === 'active' || x.status === 'paused').map(x => [x.raffle_id, x.id]));
+  }catch(e){ return {}; }
 }
-const winTune = () => [523,659,784,1047].forEach((f, i) => setTimeout(() => beep(f, .18, 'triangle', .06), i * 110));
-const buzz = ms => { try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} };
-const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function loadWinners(){
+  // ordinea de adăugare: cel mai nou e ultimul (la fel ca rândurile din Sheets)
+  return (await sbGet('winners?select=*&order=id.asc')).map(winnerFromRow);
+}
 
-function buildBulbs(){
-  const box = $('slot-bulbs'); if(!box || box.childElementCount) return;
-  const n = 22;
-  for(let i = 0; i < n; i++){
-    const t = i / n, d = document.createElement('i');
-    let x, y;
-    if(t < .3){ x = t / .3 * 100; y = 0; }
-    else if(t < .5){ x = 100; y = (t - .3) / .2 * 100; }
-    else if(t < .8){ x = 100 - (t - .5) / .3 * 100; y = 100; }
-    else { x = 0; y = 100 - (t - .8) / .2 * 100; }
-    d.className = 'slot-bulb';
-    d.style.left = x + '%'; d.style.top = y + '%';
-    d.style.animationDelay = (-i * 0.8 / n * 3) + 's';
-    box.appendChild(d);
-  }
+/* ── LIMBĂ ───────────────────────────────────────────────────── */
+function applyTranslations(){
+  document.documentElement.lang = currentLang;
+  document.body.classList.remove('lang-en','lang-ro','lang-it');
+  document.body.classList.add('lang-' + currentLang);
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+  renderFAQ();
+  if(typeof renderAccountButton === 'function' && _acct) renderAccountButton();
+  if(homeData.raffles.length || homeData.winners.length) renderAll();
 }
-function resetSlot(){
-  buildBulbs(); syncSoundBtn();
-  const m = $('slot-machine'); m.classList.remove('running', 'win');
-  $('slot-display').innerHTML = '<div class="slot-payline"></div>' +
-    Array.from({ length:TICKET_DIGITS }, () => '<div class="reel"><div class="reel-strip"><div>0</div></div></div>').join('');
+document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => {
+  currentLang = b.dataset.lang;
+  localStorage.setItem('gw_lang', currentLang);
+  applyTranslations();
+}));
+
+/* ── FAQ ─────────────────────────────────────────────────────── */
+function renderFAQ(){
+  const wrap = document.getElementById('faqwrap');
+  if(!wrap) return;
+  wrap.innerHTML = TR[currentLang].faqs.map(f =>
+    `<div class="faqitem"><button class="faqq" type="button" onclick="toggleFAQ(this)"><span>${esc(f.q)}</span><span class="faqplus">+</span></button><div class="faqa">${f.a}</div></div>`
+  ).join('');
 }
-/* Rolele se învârt cât timp așteptăm serverul */
-function startReels(){
-  const m = $('slot-machine'); m.classList.remove('win'); m.classList.add('running');
-  const loop = Array.from({ length:20 }, (_, k) => `<div>${k % 10}</div>`).join('');
-  document.querySelectorAll('#slot-display .reel').forEach((r, i) => {
-    r.classList.remove('hit', 'landing');
-    const strip = r.querySelector('.reel-strip');
-    strip.style.transition = 'none'; strip.style.transform = '';
-    strip.innerHTML = loop;
-    r.querySelector('.reel-strip').style.animationDelay = (-0.05 * i - Math.random() * 0.2).toFixed(2) + 's';
-    if(!reduceMotion()) r.classList.add('spinning');
+function toggleFAQ(btn){
+  const item = btn.closest('.faqitem'), was = item.classList.contains('open');
+  document.querySelectorAll('.faqitem.open').forEach(x => x.classList.remove('open'));
+  if(!was) item.classList.add('open');
+}
+
+/* ── STARE TOMBOLĂ ───────────────────────────────────────────── */
+function ts(v){ if(!v) return NaN; const d = new Date(v); return isNaN(d) ? NaN : d.getTime(); }
+
+function stateKey(r){
+  const now = Date.now(), o = ts(r.opensAt), d = ts(r.drawDate);
+  if(!isNaN(o) && now < o) return 'upcoming';
+  if(!isNaN(d) && now >= d) return 'drawn';
+  return 'live';
+}
+function stateLabel(r){
+  const s = stateKey(r);
+  return s === 'upcoming' ? t('status_upcoming') : s === 'drawn' ? t('status_drawn') : t('status_live');
+}
+
+/* Descriere card: premiul fix dacă există, altfel o propoziție reală
+   despre cash pool — nu eticheta din admin. */
+function raffleDescription(r){
+  if(r.fixedPrize && String(r.fixedPrize).trim()) return String(r.fixedPrize).trim();
+  if(r.type === 'pool') return t('pool_desc');
+  return t('competition');
+}
+
+function instants(r){
+  return r.hasInstants && r.instants ? [String(r.instants).trim()] : [];
+}
+function promos(r){
+  return (r.promos || []).filter(p => p && Number(p.uses) > 0);
+}
+
+/* Găsește câștigătorul după numele exact al tombolei */
+function findWinner(r){
+  const key = String(r.name || '').trim().toLowerCase();
+  if(!key) return null;
+  const m = (homeData.winners || []).filter(w => String(w.raffle || '').trim().toLowerCase() === key);
+  return m.length ? m[m.length - 1] : null;
+}
+
+/* ── MEDIA + SLIDER ──────────────────────────────────────────── */
+const isVideo = u => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u);
+window._media = {};
+
+function mediaList(r){
+  const out = [];
+  if(r.coverImage) out.push(r.coverImage);
+  (Array.isArray(r.images) ? r.images : []).forEach(u => { if(u && !out.includes(u)) out.push(u); });
+  return out.filter(Boolean);
+}
+
+function mediaHTML(r, key){
+  const list = mediaList(r);
+  window._media[key] = list;
+  if(!list.length) return '';
+  const slides = list.map((u,i) => isVideo(u)
+    ? `<video class="mslide${i===0?' active':''}" src="${esc(u)}" muted loop autoplay playsinline onclick="openLB('${key}',${i})"></video>`
+    : `<img class="mslide${i===0?' active':''}" src="${esc(u)}" alt="${esc(r.name)}" loading="lazy" onclick="openLB('${key}',${i})">`
+  ).join('');
+  const extra = list.length > 1 ? `
+    <button class="mnav mprev" type="button" onclick="slide('${key}',-1)">‹</button>
+    <button class="mnav mnext" type="button" onclick="slide('${key}',1)">›</button>
+    <div class="mdots">${list.map((_,i)=>`<button class="mdot${i===0?' active':''}" type="button" onclick="goSlide('${key}',${i})"></button>`).join('')}</div>` : '';
+  return `<div class="mediawrap" id="mw-${key}" data-i="0">${slides}${extra}</div>`;
+}
+
+function goSlide(key, idx){
+  const wrap = document.getElementById('mw-' + key);
+  if(!wrap) return;
+  wrap.dataset.i = idx;
+  wrap.querySelectorAll('.mslide').forEach((el,i) => {
+    el.classList.toggle('active', i === idx);
+    if(el.tagName === 'VIDEO'){ i === idx ? el.play().catch(()=>{}) : el.pause(); }
   });
+  wrap.querySelectorAll('.mdot').forEach((el,i) => el.classList.toggle('active', i === idx));
 }
-/* Oprește rolele pe rând, de la stânga la dreapta, pe biletul primit */
-function landReels(ticket, done){
-  const target = ticketStr(ticket).split('');
-  const reels = Array.from(document.querySelectorAll('#slot-display .reel'));
-  const quick = reduceMotion();
-  reels.forEach((r, i) => setTimeout(() => {
-    const strip = r.querySelector('.reel-strip');
-    const h = r.clientHeight || 64;
-    const n = quick ? 0 : 8;
-    let html = '';
-    for(let k = 0; k < n; k++) html += `<div>${Math.floor(Math.random() * 10)}</div>`;
-    html += `<div>${target[i]}</div>`;
-    r.classList.remove('spinning');
-    strip.style.transition = 'none'; strip.style.transform = 'translateY(0)';
-    strip.innerHTML = html;
-    void strip.offsetHeight;
-    const dur = quick ? 0 : 520;
-    if(dur){
-      r.classList.add('landing');
-      strip.style.transition = `transform ${dur}ms cubic-bezier(.2,.75,.3,1.08)`;
-    }
-    strip.style.transform = `translateY(${-n * h}px)`;
-    setTimeout(() => {
-      r.classList.remove('landing');
-      strip.style.transition = 'none'; strip.style.transform = 'translateY(0)';
-      strip.innerHTML = `<div>${target[i]}</div>`;
-      beep(180 + i * 40, .05); buzz(15);
-      if(i === reels.length - 1){ $('slot-machine').classList.remove('running'); done(); }
-    }, dur);
-  }, quick ? 0 : 250 + i * 330));
-}
-function slotWinLights(){
-  const m = $('slot-machine'); m.classList.add('win');
-  document.querySelectorAll('#slot-display .reel').forEach(r => r.classList.add('hit'));
-  setTimeout(() => m.classList.remove('win'), 2800);
+function slide(key, dir){
+  const wrap = document.getElementById('mw-' + key);
+  if(!wrap) return;
+  const n = wrap.querySelectorAll('.mslide').length;
+  goSlide(key, ((Number(wrap.dataset.i) || 0) + dir + n) % n);
 }
 
-async function openComp(id){
-  const c = comps.find(x => x.id === id); if(!c) return;
-  current = c;
-  $('play-list').style.display = 'none';
-  $('play-detail').style.display = 'block';
-  $('pd-name').textContent = c.name;
-  const pc = prizeCounts[c.id] || { total:0, won:0 };
-  $('pd-sub').innerHTML = `${statusPill(c.status)}${closesPill(c)}${pc.total - pc.won} of ${pc.total} prizes left · <a href="#" onclick="showPrizesFor(${c.id});return false">see all prizes</a>`;
-  $('pd-result').innerHTML = '';
-  hideAlert('play-alert');
-  resetSlot();
-  await renderPlayState();
+/* ── LIGHTBOX ────────────────────────────────────────────────── */
+let _lb = [], _lbi = 0;
+function openLB(key, i){
+  _lb = window._media[key] || [];
+  if(!_lb.length) return;
+  _lbi = i;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  drawLB();
+  const multi = _lb.length > 1;
+  document.querySelector('.lbprev').style.display = multi ? 'flex' : 'none';
+  document.querySelector('.lbnext').style.display = multi ? 'flex' : 'none';
+  document.querySelector('.lbcount').style.display = multi ? 'block' : 'none';
 }
-function showPrizesFor(id){ $('pr-comp').value = id; showTab('prizes'); }
-
-async function renderPlayState(){
-  const c = current; if(!c) return;
-  const actions = $('pd-actions'), status = $('pd-status'), note = $('pd-note');
-  status.innerHTML = ''; note.innerHTML = '';
-
-  if(c.status !== 'active'){
-    actions.innerHTML = '';
-    note.innerHTML = c.status === 'paused'
-      ? (pushGranted()
-          ? '⏸ Spins are closed right now. We\'ll send you a notification the moment they open.'
-          : '⏸ Spins are closed right now — they open at set times. <a href="#" onclick="showTab(\'play\');backToList();return false">Turn on notifications</a> so you don\'t miss it.')
-      : 'This competition has ended.';
-    return;
+function drawLB(){
+  const u = _lb[_lbi];
+  document.getElementById('lbcontent').innerHTML = isVideo(u)
+    ? `<video src="${esc(u)}" controls autoplay playsinline></video>`
+    : `<img src="${esc(u)}" alt="">`;
+  document.querySelector('.lbcount').textContent = (_lbi + 1) + ' / ' + _lb.length;
+}
+function navLB(e, d){ if(e) e.stopPropagation(); _lbi = (_lbi + d + _lb.length) % _lb.length; drawLB(); }
+function closeLB(e, force){
+  const box = document.getElementById('lightbox');
+  if(force || (e && e.target === box)){
+    box.classList.remove('open');
+    document.getElementById('lbcontent').innerHTML = '';
+    document.body.style.overflow = '';
   }
-  if(!session){
-    actions.innerHTML = `<button class="spin-btn" onclick="showTab('account')">Sign in to spin</button>`;
-    note.innerHTML = c.access === 'buyers'
-      ? `Free spins are for everyone who bought a ticket in our <a href="${esc(c.raffall_link || RAFFALL)}" target="_blank" rel="noopener">Raffall competition</a>.`
-      : 'Create a free account and get free spins.';
-    return;
-  }
-  if(!me){
-    actions.innerHTML = `<button class="spin-btn" onclick="showTab('account')">Set your Raffall name</button>`;
-    return;
-  }
-  const { data: st, error } = await sb.rpc('get_my_status', { p_comp: c.id });
-  if(error){ actions.innerHTML = ''; return showAlert('play-alert','error', errText(error)); }
-  me.credits = st.credits; renderChip();
+}
+document.addEventListener('keydown', e => {
+  const box = document.getElementById('lightbox');
+  if(!box.classList.contains('open')) return;
+  if(e.key === 'ArrowLeft') navLB(null, -1);
+  else if(e.key === 'ArrowRight') navLB(null, 1);
+  else if(e.key === 'Escape') closeLB(null, true);
+});
 
-  const creditOK = st.credit_cost > 0 && (st.max_credit_spins === 0 || st.credit_spins_used < st.max_credit_spins);
-  const chips = [`<span>Free spins left: <b>${st.free_left}</b></span>`];
-  if(st.credit_cost > 0) chips.push(`<span>Your credits: <b>${nf(st.credits)}</b></span>`);
-  status.innerHTML = chips.join('');
+/* ── COUNTDOWN ───────────────────────────────────────────────── */
+function targetInfo(r){
+  const s = stateKey(r);
+  if(s === 'upcoming' && r.opensAt) return { label:t('opens_in'), kind:'open', target:ts(r.opensAt), date:r.opensAt };
+  if(s === 'live' && r.drawDate)    return { label:t('draw_in'),  kind:'draw', target:ts(r.drawDate), date:r.drawDate };
+  return null;
+}
+function localDate(v){
+  if(!v) return '';
+  const d = new Date(v);
+  if(isNaN(d)) return '';
+  const loc = { en:'en-GB', ro:'ro-RO', it:'it-IT' };
+  return d.toLocaleString(loc[currentLang] || 'en-GB', { weekday:'short', day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+}
+function cd(ms){
+  if(ms <= 0) ms = 0;
+  let s = Math.floor(ms/1000), d = Math.floor(s/86400); s %= 86400;
+  let h = Math.floor(s/3600); s %= 3600;
+  let m = Math.floor(s/60); s %= 60;
+  return `${String(d).padStart(2,'0')}${t('d')} ${String(h).padStart(2,'0')}${t('h')} ${String(m).padStart(2,'0')}${t('m')} ${String(s).padStart(2,'0')}${t('s')}`;
+}
+function countdownHTML(r, featured){
+  const x = targetInfo(r), cls = featured ? 'countbox' : 'rcount';
+  if(!x) return '';
+  const when = x.kind === 'open' ? t('opens') : t('draw');
+  return `<div class="${cls} countdown" data-target="${x.target}" data-id="${esc(r.id)}"><div class="counttop"><span class="countlabel">${x.label}</span><span class="counttime">${cd(x.target - Date.now())}</span></div><div class="countdate">${when} ${esc(localDate(x.date))} · ${t('local_time')}</div></div>`;
+}
 
-  if(st.already_won){
-    actions.innerHTML = '';
-    note.innerHTML = "🏆 You've already won in this competition — winners can't spin again here.";
-    return;
+/* Ticăie o dată pe secundă. Când o tombolă trece de la "se deschide" la
+   "live" sau la "extrasă", re-randăm secțiunile — fără reîncărcarea paginii. */
+let _lastStates = {};
+function tick(){
+  document.querySelectorAll('.countdown[data-target]').forEach(el => {
+    const time = el.querySelector('.counttime');
+    if(time) time.textContent = cd(Number(el.dataset.target) - Date.now());
+  });
+  let changed = false;
+  (homeData.raffles || []).forEach(r => {
+    const s = stateKey(r);
+    if(_lastStates[r.id] !== undefined && _lastStates[r.id] !== s) changed = true;
+    _lastStates[r.id] = s;
+  });
+  if(changed) renderAll();
+}
+
+
+/* Caseta "Current Pool" — doar la tombolele de tip cash pool */
+function poolHTML(r){
+  if(r.type !== 'pool') return '';
+  return `<div class="poolbox"><span class="plabel">💰 ${t('current_pool')}</span><span class="pval">£${(parseFloat(r.pool)||0).toFixed(2)}</span></div>`;
+}
+
+/* Progresul biletelor.
+   Cu plafon (Total > 0)  → bară procentuală.
+   Fără plafon            → bară animată + numărul vândut (procentul n-ar însemna nimic). */
+function progressHTML(r){
+  const sold = Number(r.sold||0), total = Number(r.total||0);
+  if(total > 0){
+    const pct = Math.min(100, Math.round((sold/total)*100));
+    return `<div class="progresscopy" style="margin-bottom:6px"><span>${t('tickets_sold_label')}</span><b>${sold} / ${total}</b></div>`
+         + `<div class="progress"><i style="width:${pct}%"></i></div>`
+         + `<div class="progresscopy"><span>0</span><span>${pct}% ${t('sold_short')}</span><span>${total}</span></div>`;
   }
-  const btns = [];
-  if(st.free_left > 0) btns.push(`<button class="spin-btn" onclick="spin('free')">🎰 Free spin</button>`);
-  if(creditOK) btns.push(`<button class="spin-btn ${st.free_left > 0 ? 'alt' : ''}" onclick="spin('credits')" ${st.credits < st.credit_cost ? 'disabled' : ''}>⭐ Spin for ${nf(st.credit_cost)} credits</button>`);
-  actions.innerHTML = btns.join('');
+  if(sold > MIN_SOLD_SHOWN || (MIN_SOLD_SHOWN === 0 && sold > 0)){
+    return `<div class="progresscopy" style="margin-bottom:2px"><span>${t('tickets_sold_label')}</span><b>${sold}</b></div>`
+         + `<div class="ubar"></div>`
+         + `<div class="ubarcopy">🎟️ ${sold} ${t('tickets_sold')} · ${t('unlimited')}</div>`;
+  }
+  return '';
+}
 
-  if(!btns.length){
-    if(c.access === 'buyers' && st.free_allowed === 0){
-      const buy = `<a href="${esc(c.raffall_link || RAFFALL)}" target="_blank" rel="noopener">Raffall competition</a>`;
-      if(st.requested){
-        note.innerHTML = `✅ <b>We've got your request.</b> We'll look for <b>${esc(me.username)}</b> in the Raffall entrants list — your spins appear here after our next update (${LIST_UPDATE}). Come back then!`;
-      } else {
-        actions.innerHTML = `<button class="spin-btn alt" onclick="requestSpins()">🎟️ I bought a ticket — check me</button>`;
-        note.innerHTML = `<b>${esc(me.username)}</b> isn't on the buyer list yet — we match the name shown in the Raffall entrants list. We add new ticket buyers ${LIST_UPDATE}.<br>
-          Bought a ticket in our ${buy}? Tap the button and we'll check you first. Not yet? Buy a ticket, then tap it.`;
-      }
+
+/* Etichetă mică deasupra unei liste (Promo codes / Instant prizes) */
+function blockLabel(txt){ return `<div class="blocklabel">${txt}</div>`; }
+
+/* Codurile promo, cu titlu — altfel omul nu știe ce e codul ăla */
+function promosHTML(r){
+  const p = promos(r);
+  if(!p.length) return '';
+  return blockLabel('🎟️ ' + t('promo_codes'))
+    + `<div class="promos">${p.map(x=>`<span class="promo"><b>${esc(x.code)}</b><span>${x.uses} ${t('uses_left')}</span></span>`).join('')}</div>`;
+}
+
+/* Premiile instant, tot cu titlu */
+function instantsHTML(r){
+  if(!r.hasInstants) return '';
+  const txt = r.instants ? `<div class="inschips"><span class="inschip">${esc(r.instants)}</span></div>` : '';
+  return blockLabel('⚡ ' + t('instant_prizes_label')) + txt;
+}
+/* Buton direct spre competiția de instante a tombolei */
+function instantCTA(r){
+  const cid = r.hasInstants && homeData.instantLinks ? homeData.instantLinks[r.id] : null;
+  if(!cid) return '';
+  return `<button type="button" class="cta instcta" onclick="openInstantInfo(${r.id})">⚡ ${t('play_instant')} →</button>`;
+}
+
+/* Fereastra „Ai bilete?” înainte de platforma de instante */
+function openInstantInfo(rid){
+  const r = (homeData.raffles || []).find(x => x.id === rid);
+  const cid = homeData.instantLinks && homeData.instantLinks[rid];
+  if(!r || !cid) return;
+  let m = document.getElementById('instmodal');
+  if(!m){
+    m = document.createElement('div');
+    m.id = 'instmodal';
+    m.className = 'instmodal';
+    m.setAttribute('role','dialog');
+    m.setAttribute('aria-modal','true');
+    m.addEventListener('click', e => { if(e.target === m) closeInstantInfo(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeInstantInfo(); });
+    document.body.appendChild(m);
+  }
+  m.innerHTML = `<div class="instbox">
+    <button class="instx" onclick="closeInstantInfo()" aria-label="${t('iq_close')}">✕</button>
+    <div class="eyebrow">⚡ ${t('iq_title')}</div>
+    <h3>${t('iq_q')}</h3>
+    <div class="instname">${esc(r.name)}</div>
+    <ul class="inststeps">
+      <li><span>🎟️</span><div>${t('iq_p1')}</div></li>
+      <li><span>👤</span><div>${t('iq_p2')}</div></li>
+      <li><span>🕐</span><div>${t('iq_p3')}</div></li>
+    </ul>
+    <a class="instbtn yes" href="${LINKS.instant}?c=${cid}" onclick="closeInstantInfo()">${t('iq_yes')} →</a>
+    ${r.link ? `<a class="instbtn no" href="${esc(r.link)}" target="_blank" rel="noopener" onclick="closeInstantInfo()">${t('iq_no')}</a>` : ''}
+    <div class="instsupport">${t('iq_p4')}
+      <a href="${LINKS.supportTelegram}" target="_blank" rel="noopener">Telegram</a>
+      <a href="${LINKS.supportWhatsApp}" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>`;
+  m.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const box = m.querySelector('.instbox'); box.setAttribute('tabindex','-1'); box.focus();
+}
+function closeInstantInfo(){
+  const m = document.getElementById('instmodal');
+  if(!m || !m.classList.contains('open')) return;
+  m.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ── CARDURI ─────────────────────────────────────────────────── */
+function featuredMetaHTML(r){
+  const ins = 0;
+  const cells = [`<div class="meta"><b>${esc(money(r.price))}</b><span>${t('per_ticket')}</span></div>`];
+  const val = r.total > 0 ? `${r.sold||0}/${r.total}` : String(r.sold||0);
+  cells.push(`<div class="meta"><b>${esc(val)}</b><span>${t('tickets_sold')}</span></div>`);
+  if(ins) cells.push(`<div class="meta"><b>${ins}</b><span>${t('instant_prizes')}</span></div>`);
+  return `<div class="featuredmeta" style="grid-template-columns:repeat(${cells.length},1fr)">${cells.join('')}</div>`;
+}
+
+function renderFeatured(r){
+  const art = document.getElementById('featured');
+  if(!r){ art.style.display = 'none'; return; }
+  art.style.display = '';
+  const s = stateKey(r);
+  art.innerHTML = `
+    <div class="featuredmedia">${mediaHTML(r,'f'+r.id)}<span class="statusbadge ${s}">${esc(stateLabel(r))}</span></div>
+    <div class="featuredbody">
+      <div class="eyebrow">${s === 'upcoming' ? t('featured_next') : t('featured_now')}</div>
+      <div class="featuredname">${esc(r.name || t('competition'))}</div>
+      <div class="featureddesc">${esc(raffleDescription(r))}</div>
+      ${poolHTML(r)}
+      ${featuredMetaHTML(r)}
+      ${progressHTML(r)}
+      ${countdownHTML(r, true)}
+      ${instantsHTML(r)}
+      ${promosHTML(r)}
+      ${r.link ? `<a class="cta" href="${esc(r.link)}" target="_blank" rel="noopener">${s === 'upcoming' ? t('view_comp') : t('enter_comp')} →</a>` : ''}
+      ${instantCTA(r)}
+    </div>`;
+}
+
+function liveCardHTML(r){
+  const s = stateKey(r);
+  return `<article class="raffle">
+    <div class="rafflemedia">${mediaHTML(r,'c'+r.id)}<span class="rbadge ${s}">${esc(stateLabel(r))}</span></div>
+    <div class="rbody">
+      <h3>${esc(r.name || t('competition'))}</h3>
+      <div class="desc">${esc(raffleDescription(r))}</div>
+      ${poolHTML(r)}
+      ${countdownHTML(r, false)}
+      <div class="pricerow"><span>${t('ticket_price')}</span><b>${esc(money(r.price))}</b></div>
+      ${progressHTML(r)}
+      ${instantsHTML(r)}
+      ${promosHTML(r)}
+      ${r.link ? `<a class="cta" href="${esc(r.link)}" target="_blank" rel="noopener">${s === 'upcoming' ? t('view_comp') : t('enter_comp')} →</a>` : ''}
+      ${instantCTA(r)}
+    </div></article>`;
+}
+
+function drawnCardHTML(r, w){
+  return `<article class="raffle drawncard">
+    <div class="rafflemedia">${mediaHTML(r,'d'+r.id)}<span class="rbadge drawn">${esc(t('status_drawn'))}</span></div>
+    <div class="rbody">
+      <h3>${esc(r.name || t('competition'))}</h3>
+      <div class="winnerbox">
+        <div class="wlabel">🏆 ${esc(t('winner_lbl'))}</div>
+        <div class="wname">${esc(w.username)}</div>
+        <div class="wprize">${esc(money(w.prize))}</div>
+        ${r.drawDate ? `<div class="wdate">${esc(t('drawn_on'))} ${esc(localDate(r.drawDate))}</div>` : ''}
+      </div>
+      ${r.link ? `<a class="cta ghost" href="${esc(r.link)}" target="_blank" rel="noopener">${t('view_result')} →</a>` : ''}
+    </div></article>`;
+}
+
+/* ── RANDARE ─────────────────────────────────────────────────── */
+function renderRaffles(){
+  const grid = document.getElementById('rafflegrid');
+  const rdGrid = document.getElementById('recentgrid');
+  const rdSec = document.getElementById('recentdraws');
+  const active = [], drawn = [];
+
+  (homeData.raffles || []).forEach(r => {
+    if(stateKey(r) === 'drawn'){
+      const w = findWinner(r);
+      if(w) drawn.push({ r, w });          // fără câștigător → nu se afișează
     } else {
-      note.innerHTML = "You've used all your spins in this competition. Thanks for playing!";
+      active.push(r);
     }
-  } else if(creditOK && st.credits < st.credit_cost){
-    note.textContent = `You need ${nf(st.credit_cost)} credits for a credit spin.`;
-  } else if(st.free_left === 0 && c.access === 'buyers' && st.free_allowed === 0){
-    note.innerHTML = `Free spins are for ticket buyers in our <a href="${esc(c.raffall_link || RAFFALL)}" target="_blank" rel="noopener">Raffall competition</a>.`;
-  }
-}
+  });
 
-async function requestSpins(){
-  if(!current) return;
-  const { data, error } = await sb.rpc('request_spins', { p_comp: current.id });
-  if(error) return showAlert('play-alert','error', errText(error));
-  if(data === 'already_listed') showAlert('play-alert','success','Good news — you are already on the list. Spin away!');
-  renderPlayState();
-}
+  grid.innerHTML = active.length
+    ? active.map(liveCardHTML).join('')
+    : `<div class="empty">${t('no_comp')}</div>`;
 
-/* ═══ SPIN ═════════════════════════════════════════════════════ */
-async function spin(pay){
-  if(spinning || !current) return;
-  spinning = true;
-  if(soundOn) ensureAudio();
-  hideAlert('play-alert');
-  $('pd-result').innerHTML = '';
-  document.querySelectorAll('#pd-actions button').forEach(b => b.disabled = true);
-  // animația nu are voie să blocheze spin-ul: dacă dă eroare, spin-ul merge oricum
-  try{ startReels(); beep(90, .12, 'sawtooth', .05); }catch(e){ console.error(e); }
-
-  const { data, error } = await sb.rpc('perform_draw', { p_comp: current.id, p_pay: pay });
-  if(error){
-    resetSlot();
-    spinning = false;
-    showAlert('play-alert','error', errText(error));
-    return renderPlayState();
-  }
-  try{ landReels(data.ticket, () => setTimeout(() => finishSpin(data), 350)); }
-  catch(e){ console.error(e); $('slot-machine').classList.remove('running'); finishSpin(data); }
-}
-function finishSpin(r){
-  spinning = false;
-  if(me){ me.credits = r.credits; renderChip(); }
-  if(r.won){
-    const isCredits = r.kind === 'credits';
-    $('pd-result').innerHTML = `<div class="result win">
-      <small>Ticket #${ticketStr(r.ticket)}</small>
-      <div class="big">🏆 You won ${prizeText(r)}!</div>
-      <p>${isCredits
-        ? `The credits are already in your wallet. New balance: <b>${nf(r.credits)}</b>.`
-        : `We'll contact you to arrange your payment. You can also reach us on Telegram @suportGiveaways.`}</p>
-    </div>`;
-    slotWinLights(); winTune(); buzz([40, 60, 40]);
-    confetti();
-    if(prizeCounts[current.id]) prizeCounts[current.id].won++;
+  drawn.sort((a,b) => (ts(b.r.drawDate)||0) - (ts(a.r.drawDate)||0));
+  const vis = drawn.slice(0, MAX_RECENT_DRAWS);
+  if(vis.length){
+    rdGrid.innerHTML = vis.map(x => drawnCardHTML(x.r, x.w)).join('');
+    rdSec.style.display = '';
   } else {
-    $('pd-result').innerHTML = `<div class="result lose">
-      <small>Ticket #${ticketStr(r.ticket)}</small>
-      <div class="big" style="font-size:28px">No prize this time</div>
-      <p>Every ticket is drawn only once — the prizes left are still out there.</p>
-    </div>`;
+    rdGrid.innerHTML = '';
+    rdSec.style.display = 'none';
   }
-  renderPlayState();
-}
-function confetti(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#F5C842','#ffffff','#22C55E','#3B82F6','#F97316'];
-  for(let i = 0; i < 80; i++) setTimeout(() => {
-    const el = document.createElement('div');
-    el.className = 'confetti-piece';
-    el.style.cssText = `left:${Math.random()*100}vw;background:${colors[i % colors.length]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;animation-duration:${2+Math.random()*2}s;border-radius:${Math.random()>.5?'50%':'2px'}`;
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 4500);
-  }, Math.random() * 800);
+  return active;
 }
 
-/* ═══ WALLET ═══════════════════════════════════════════════════ */
-async function renderWallet(){
-  if(!me){
-    $('wallet-in').style.display = 'none';
-    $('wallet-out').style.display = 'block';
+function renderWinners(list){
+  const wall = document.getElementById('winnerwall');
+  const w = (list || []).slice().reverse().slice(0, 7);
+  if(!w.length){
+    wall.innerHTML = `<div class="winner"><div class="avatar">G</div><div><b>${t('no_winners')}</b><small>Giveaways Community</small></div><div class="winnerprize">—</div></div>`;
     return;
   }
-  $('wallet-out').style.display = 'none';
-  $('wallet-in').style.display = 'block';
-  const { data: prof } = await sb.from('profiles').select('*').eq('id', me.id).maybeSingle();
-  if(prof){ me = prof; renderChip(); }
-  $('w-user').textContent = me.username;
-  $('w-bal').textContent = nf(me.credits);
-  $('w-val').textContent = `credits · worth £${(me.credits / 100).toFixed(2)}`;
-  $('acc-email').checked = !!me.email_alerts;
-  fillCountrySelect('acc-cc', me.phone_country);
-  $('acc-phone').value = me.phone || '';
-  renderPushState();
-  $('acc-info').innerHTML = `Raffall name: <b>${esc(me.username)}</b><br>Email: ${esc(session.user.email)}<br>Wrong name? Message us on Telegram @suportGiveaways.`;
-  const { data, error } = await sb.from('credit_ledger').select('*').eq('user_id', me.id).order('created_at', { ascending:false }).limit(50);
-  if(error) return $('w-ledger').innerHTML = `<div class="empty">${errText(error)}</div>`;
-  if(!data.length) return $('w-ledger').innerHTML = '<div class="empty">No credit activity yet. Win credits in instant draws.</div>';
-  const why = r => r === 'prize' ? 'Prize won' : r === 'spin' ? 'Spin' : r === 'wheel' ? 'Wheel prize' : r === 'gold_spin' ? 'Gold Wheel spin' : r === 'gold_wheel' ? 'Gold Wheel prize' : r.startsWith('admin: ') ? esc(r.slice(7).replace(/^./, x => x.toUpperCase())) : esc(r);
-  $('w-ledger').innerHTML = `<div class="table-wrap"><table><thead><tr><th>When</th><th>What</th><th>Credits</th><th>Balance</th></tr></thead><tbody>` +
-    data.map(r => `<tr><td>${ago(r.created_at)}</td><td>${why(r.reason)}</td><td style="color:${r.delta > 0 ? 'var(--green)' : 'var(--red)'}">${r.delta > 0 ? '+' : ''}${nf(r.delta)}</td><td>${nf(r.balance_after)}</td></tr>`).join('') +
-    '</tbody></table></div>';
+  wall.innerHTML = w.map(x => `<div class="winner"><div class="avatar">${esc(initials(x.username))}</div><div><b>${esc(x.username || 'Winner')}</b><small>${esc(x.raffle || 'Giveaways Community')}</small></div><div class="winnerprize">${esc(money(x.prize))}</div></div>`).join('');
 }
 
-/* ═══ PREMII ═══════════════════════════════════════════════════ */
-function fillPrizeSelect(){
-  const el = $('pr-comp'), prev = el.value;
-  el.innerHTML = comps.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('') || '<option value="">No competitions</option>';
-  if(prev && comps.some(c => String(c.id) === prev)) el.value = prev;
-}
-async function renderPrizes(){
-  const id = parseInt($('pr-comp').value);
-  if(!id){ $('pr-list').innerHTML = '<div class="empty">No competitions yet.</div>'; $('pr-stats').innerHTML = ''; return; }
-  const [p, d] = await Promise.all([
-    fetchAll(() => sb.from('instant_prizes').select('id,ticket,kind,amount,label,won_by,won_at').eq('competition_id', id).order('amount', { ascending:false }).order('id')),
-    fetchAll(() => sb.from('instant_draws').select('username,prize_id').eq('competition_id', id).not('prize_id', 'is', null).order('id'))
-  ]);
-  if(p.error) return $('pr-list').innerHTML = `<div class="empty">${errText(p.error)}</div>`;
-  const who = Object.fromEntries((d.data || []).map(x => [x.prize_id, x.username]));
-  const list = p.data.slice().sort((a,b) => (!!a.won_by - !!b.won_by) || (a.kind === b.kind ? b.amount - a.amount : a.kind === 'cash' ? -1 : 1));
-  const won = list.filter(x => x.won_by).length;
-  $('pr-stats').innerHTML = `<div class="stat"><b>${list.length}</b><span>prizes</span></div><div class="stat"><b>${won}</b><span>won</span></div><div class="stat"><b>${list.length - won}</b><span>still to win</span></div>`;
-  if(!list.length) return $('pr-list').innerHTML = '<div class="empty">Prizes coming soon.</div>';
-  $('pr-list').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Prize</th><th>Winning ticket</th><th>Status</th></tr></thead><tbody>` +
-    list.map(x => `<tr class="${x.won_by ? 'taken' : ''}"><td><b style="color:${x.won_by ? 'inherit' : 'var(--gold)'}">${prizeText(x)}</b></td>
-      <td style="font-family:'DM Mono',monospace">#${ticketStr(x.ticket)}</td>
-      <td>${x.won_by ? `Won by ${esc(who[x.id] || '—')}` : 'Still to win'}</td></tr>`).join('') +
-    '</tbody></table></div>';
+function renderAll(){
+  const active = renderRaffles();
+  renderFeatured(active[0] || null);
+  renderWinners(homeData.winners);
+  (homeData.raffles || []).forEach(r => { _lastStates[r.id] = stateKey(r); });
 }
 
-/* ═══ CÂȘTIGĂTORI ══════════════════════════════════════════════ */
-async function renderWinners(){
-  const { data, error } = await sb.from('instant_draws')
-    .select('username,ticket,created_at,instant_prizes(kind,amount,label),instant_competitions(name)')
-    .not('prize_id', 'is', null).order('created_at', { ascending:false }).limit(40);
-  if(error) return $('win-list').innerHTML = `<div class="empty">${errText(error)}</div>`;
-  if(!data.length) return $('win-list').innerHTML = '<div class="empty">No winners yet — could be you!</div>';
-  $('win-list').innerHTML = data.map(w => `<div class="win-item">
-    <div class="av">${esc((w.username || '?').slice(0,1).toUpperCase())}</div>
-    <div class="main"><div class="name">${esc(w.username)}</div><div class="sub">${esc(w.instant_competitions ? w.instant_competitions.name : '')} · #${ticketStr(w.ticket)} · ${ago(w.created_at)}</div></div>
-    <div class="prize">${prizeText(w.instant_prizes)}</div>
-  </div>`).join('');
+/* ── PORNIRE ─────────────────────────────────────────────────── */
+/* ── CONTUL MEU (sesiunea e comună cu /play) ──────────────────── */
+let _sbAuth = null, _acct = null;
+async function renderAccountButton(){
+  const btn = document.getElementById('acct-btn'); if(!btn) return;
+  try{
+    if(!_sbAuth) _sbAuth = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+    if(_acct === null){
+      const { data:{ session } } = await _sbAuth.auth.getSession();
+      _acct = { session };
+      if(session){
+        const { data: prof } = await _sbAuth.from('profiles').select('username,credits').eq('id', session.user.id).maybeSingle();
+        _acct.prof = prof || null;
+      }
+    }
+    if(!_acct.session){ btn.innerHTML = `<span>👤</span><span class="lbl">${t('acct_signin')}</span>`; btn.href = '/play/?tab=account'; return; }
+    if(!_acct.prof){ btn.innerHTML = `<span>👤</span><span class="lbl">${t('mobile_account')}</span>`; btn.href = '/play/?tab=account'; return; }
+    btn.href = '/play/?tab=wallet';
+    btn.innerHTML = `<span class="av">${esc(_acct.prof.username.slice(0,1).toUpperCase())}</span><span><b>${Number(_acct.prof.credits).toLocaleString('en-GB')}</b><span class="lbl"> ${t('acct_credits')}</span></span>`;
+  }catch(e){ console.warn('account:', e); }
 }
 
-/* ═══ NOTIFICĂRI PUSH ══════════════════════════════════════════
-   Același proiect Firebase ca site-ul; abonamentul se salvează în
-   Supabase și se leagă de cont dacă omul e logat.               */
+applyTranslations();
+renderAccountButton();
+(async () => {
+  try{
+    const [r, w, il] = await Promise.all([ loadRaffles(), loadWinners(), loadInstantLinks() ]);
+    homeData.instantLinks = il;
+    homeData.raffles = r.sort((a,b) => (Number(a.order)||999) - (Number(b.order)||999));
+    homeData.winners = w;
+    renderAll();
+  }catch(e){
+    console.error('Load error:', e);
+    document.getElementById('rafflegrid').innerHTML = `<div class="empty">${t('no_comp')}</div>`;
+  }
+  setInterval(tick, 1000);
+})();
+
+/* ═══ FIREBASE CLOUD MESSAGING (identic cu producția) ═══════════ */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyDGv3TtfD2XgA-PWjImMgyY_5CLOFawMSI",
   authDomain: "giveaways-community.firebaseapp.com",
@@ -1255,522 +1107,133 @@ const FIREBASE_CONFIG = {
 const VAPID_KEY = "BNfB_MPBOLh3eFn60Xvadi5B_sRtqpU1wLqHps-fz_9Js5BaI8B95IdPrzfnlaOupqW4iJ1cfOUQ9bxbBGLE23I";
 let _messaging = null;
 
-const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const isStandalone = () => window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-const pushSupported = () => 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window;
-const pushGranted = () => pushSupported() && Notification.permission === 'granted';
-
 function initFCM(){
-  if(_messaging) return _messaging;
   try{
-    if(typeof firebase === 'undefined') return null;
+    if(typeof firebase === 'undefined') return;
     if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     _messaging = firebase.messaging();
     _messaging.onMessage(p => {
-      const d = p.data || {}, n = p.notification || {};
-      showAlert('play-alert','success', '🔔 ' + esc(d.title || n.title || 'Giveaways') + (d.body || n.body ? ' — ' + esc(d.body || n.body) : ''));
-      loadComps().then(() => { if(current) openComp(current.id); });
+      const n = p.notification || {};
+      toast('🔔 ' + (n.title || 'Giveaways') + (n.body ? ' — ' + n.body : ''));
     });
-  }catch(e){ console.warn('Firebase:', e); }
-  return _messaging;
+  }catch(e){ console.warn('Firebase init:', e); }
 }
-async function getPushToken(){
+async function getFCMToken(){
   try{
-    const m = initFCM(); if(!m) return null;
+    if(!_messaging) initFCM();
+    if(!_messaging) return null;
     const reg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
-    return await m.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+    return await _messaging.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
   }catch(e){ console.warn('getToken:', e); return null; }
 }
-async function savePushToken(token){
-  if(!token) return false;
-  const { error } = await sb.rpc('save_push_token', { p_token: token, p_source: 'instant' });
-  if(error){ console.warn('save token:', error); return false; }
-  return true;
+async function saveFCMToken(token){
+  if(!token) return;
+  // salvăm în Supabase; re-salvăm o dată pe săptămână ca să rămână „viu”
+  try{
+    const last = JSON.parse(localStorage.getItem('gw_push_sb') || 'null');
+    if(last && last.t === token && Date.now() - last.at < 7 * 864e5) return;
+  }catch(e){}
+  try{
+    const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/save_push_token', {
+      method: 'POST',
+      headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_token: token, p_source: 'site' })
+    });
+    if(r.ok) localStorage.setItem('gw_push_sb', JSON.stringify({ t: token, at: Date.now() }));
+  }catch(e){ console.warn('saveFCMToken:', e); }
 }
-async function enablePush(){
-  if(!pushSupported()) return alert(isIOS() ? 'On iPhone, add this page to your Home Screen first, then open it from there and tap the button again.' : 'Your browser does not support notifications.');
-  const perm = await Notification.requestPermission();
-  if(perm !== 'granted'){
-    alert('Notifications are blocked. You can allow them in your phone or browser settings for this site.');
-    return renderNotifCard();
-  }
-  const ok = await savePushToken(await getPushToken());
-  if(ok) showAlert('play-alert','success','🔔 Notifications are on — we\'ll tell you when spins open.');
-  else alert('Something went wrong turning on notifications. Please try again.');
-  renderNotifCard();
-  renderPushState();
-}
-function dismissNotifCard(){
-  try{ localStorage.setItem('ip_notif_dismissed', String(Date.now())); }catch(e){}
-  renderNotifCard();
-}
-function renderNotifCard(){
-  const card = $('notif-card'); if(!card) return;
-  let dismissed = 0;
-  try{ dismissed = parseInt(localStorage.getItem('ip_notif_dismissed')) || 0; }catch(e){}
-  const recentlyDismissed = Date.now() - dismissed < 3 * 864e5;
-  const asked = new URLSearchParams(location.search).get('notify') === '1';
-  if(pushGranted() || (recentlyDismissed && !asked) || (pushSupported() && Notification.permission === 'denied')){ card.style.display = 'none'; return; }
-  card.style.display = 'block';
-  if(isIOS() && !isStandalone()){
-    card.innerHTML = `<div class="card-title">🔔 Don't miss the next opening</div>
-      <div class="card-sub">Some competitions open only at set times — like <b style="color:#fff">every-ticket-wins</b> spins for a short window. Get a notification the moment they open.</div>
-      <div style="font-size:14px;color:#fff;font-weight:700">On iPhone, 2 quick steps:</div>
-      <ol>
-        <li>Tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>.</li>
-        <li>Open <b>Instant Prizes</b> from your Home Screen and tap <b>Turn on notifications</b>.</li>
-      </ol>
-      <button class="link-btn" onclick="dismissNotifCard()">Not now</button>`;
-  } else {
-    card.innerHTML = `<div class="card-title">🔔 Don't miss the next opening</div>
-      <div class="card-sub">Some competitions open only at set times — like <b style="color:#fff">every-ticket-wins</b> spins for a short window. Get a notification the moment they open.</div>
-      <button class="btn btn-gold btn-full" style="margin-top:0" onclick="enablePush()">🔔 Turn on notifications</button>
-      <button class="link-btn" style="display:block;margin:12px auto 0" onclick="dismissNotifCard()">Not now</button>`;
-  }
-}
-function renderPushState(){
-  const st = $('acc-push-state'), btn = $('acc-push-btn'); if(!st) return;
-  if(pushGranted()){ st.textContent = 'On for this device'; btn.innerHTML = '✅'; return; }
-  if(!pushSupported()){
-    st.textContent = isIOS() ? 'Add this page to your Home Screen to turn them on' : 'Not supported in this browser';
-    btn.innerHTML = ''; return;
-  }
-  if(Notification.permission === 'denied'){ st.textContent = 'Blocked — allow them in your settings'; btn.innerHTML = ''; return; }
-  st.textContent = 'Off';
-  btn.innerHTML = '<button class="btn btn-gold" style="padding:9px 14px;font-size:12px" onclick="enablePush()">Turn on</button>';
-}
-async function toggleEmailAlerts(on){
-  const { error } = await sb.rpc('set_email_alerts', { p_on: !!on });
-  if(error){ $('acc-email').checked = !on; return alert(errText(error)); }
-  if(me) me.email_alerts = !!on;
-}
-if('serviceWorker' in navigator) navigator.serviceWorker.register('/firebase-messaging-sw.js').catch(() => {});
-// ora de închidere se actualizează pe ecran
-setInterval(() => {
-  if($('play-list').style.display !== 'none') renderComps();
-  else if(current) $('pd-sub') && openCompHeader();
-}, 30000);
-function openCompHeader(){
-  const c = current; if(!c) return;
-  const pc = prizeCounts[c.id] || { total:0, won:0 };
-  $('pd-sub').innerHTML = `${statusPill(c.status)}${closesPill(c)}${pc.total - pc.won} of ${pc.total} prizes left · <a href="#" onclick="showPrizesFor(${c.id});return false">see all prizes</a>`;
+function toast(msg, isErr){
+  const el = document.createElement('div');
+  el.className = 'gtoast' + (isErr ? ' err' : '');
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => { el.style.transition = 'opacity .4s'; el.style.opacity = '0'; }, 3500);
+  setTimeout(() => el.remove(), 4000);
 }
 
-/* ═══ DESENUL ROȚII (același în admin și la jucători) ═════════ */
-const WHEEL_LOGO = new Image();
-WHEEL_LOGO.src = '/icon-192.png';
-function wheelTextColor(hex){
-  const n = parseInt(String(hex || '#000000').slice(1), 16);
-  const r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
-  return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? '#17130c' : '#ffffff';
+function initNotifBar(){
+  // abonații vechi de pe site rămân activi
+  if('Notification' in window && Notification.permission === 'granted'){ getFCMToken().then(saveFCMToken); return; }
+  // pe iPhone, în Safari, nu există notificări — bara îi trimite oricum pe platforma de instante
+  const standalone = isStandalone();
+  if(!standalone && localStorage.getItem('gw_notif_asked')) return;
+  const bar = document.createElement('div');
+  bar.id = 'notifbar';
+  bar.innerHTML = `<span style="flex:1;min-width:200px">🔔 ${t('notif_text')}</span><button class="nbtn" onclick="enableNotifs()">${t('notif_btn')}</button><button class="nclose" onclick="dismissNotifBar()">✕</button>`;
+  document.body.appendChild(bar);
 }
-function drawWheel(canvas, segs){
-  if(!canvas || !canvas.clientWidth) return;   // ascuns: desenăm când se vede
-  const dpr = window.devicePixelRatio || 1;
-  const css = canvas.clientWidth;
-  if(canvas.width !== Math.round(css * dpr)){ canvas.width = Math.round(css * dpr); canvas.height = Math.round(css * dpr); }
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, c = W / 2, R = c - 6 * dpr;
-  ctx.clearRect(0, 0, W, W);
-  // inelul exterior
-  ctx.beginPath(); ctx.arc(c, c, R + 4 * dpr, 0, Math.PI * 2); ctx.fillStyle = '#c9962d'; ctx.fill();
-  if(!segs.length){
-    ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.fillStyle = '#f3ead8'; ctx.fill();
+/* Un singur site: abonarea merge direct aici. Pe iPhone, în Safari
+   (fără aplicație instalată), /play arată pașii de instalare. */
+async function enableNotifs(){
+  localStorage.setItem('gw_notif_asked','1');
+  document.getElementById('notifbar')?.remove();
+  if(!('Notification' in window) || !('serviceWorker' in navigator)){ window.location.href = LINKS.instant + '?notify=1'; return; }
+  try{
+    const perm = await Notification.requestPermission();
+    if(perm !== 'granted') return toast(t('notif_blocked'), true);
+    toast('⏳ ' + t('notif_registering'));
+    const token = await getFCMToken();
+    if(token){ await saveFCMToken(token); toast('🔔 ' + t('notif_on')); }
+    else toast(t('notif_fail'), true);
+  }catch(e){ console.error(e); toast(t('notif_fail'), true); }
+}
+function dismissNotifBar(){
+  localStorage.setItem('gw_notif_asked','1');
+  document.getElementById('notifbar')?.remove();
+}
+
+function isStandalone(){
+  try{ return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone || false; }
+  catch(e){ return false; }
+}
+
+/* ═══ INSTALARE PWA ════════════════════════════════════════════ */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+
+function initPWABanner(){
+  const standalone = isStandalone();
+  if(standalone || localStorage.getItem('gw_pwa_dismissed')) return;
+  setTimeout(() => {
+    document.getElementById('pwabanner').classList.add('show');
+    if(!/iPad|iPhone|iPod/.test(navigator.userAgent)) pwaTab('android');
+  }, 3000);
+}
+function showPWAModal(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(c => {
+      if(c.outcome === 'accepted'){ dismissPWA(); }
+      deferredPrompt = null;
+    });
     return;
   }
-  const step = Math.PI * 2 / segs.length;
-  segs.forEach((s, i) => {
-    // felia 0 începe sus (la acul roții), în sensul acelor de ceasornic
-    const a0 = -Math.PI / 2 + i * step, a1 = a0 + step;
-    ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, R, a0, a1); ctx.closePath();
-    ctx.fillStyle = s.color || '#c9962d'; ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.5 * dpr; ctx.stroke();
-    // textul, de-a lungul razei
-    ctx.save();
-    ctx.translate(c, c); ctx.rotate(a0 + step / 2);
-    ctx.fillStyle = wheelTextColor(s.color);
-    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    let size = Math.min(R * 0.11, (R * step) * 0.42);
-    ctx.font = `800 ${size}px Manrope, 'DM Sans', sans-serif`;
-    const maxW = R * 0.66;
-    while(ctx.measureText(s.label).width > maxW && size > 7 * dpr){ size -= 1; ctx.font = `800 ${size}px Manrope, 'DM Sans', sans-serif`; }
-    ctx.fillText(s.label, R - 12 * dpr, 0);
-    ctx.restore();
-  });
-  // butucul din mijloc, cu logo-ul Giveaways
-  const hr = R * 0.17;
-  ctx.beginPath(); ctx.arc(c, c, hr, 0, Math.PI * 2); ctx.fillStyle = '#101010'; ctx.fill();
-  if(WHEEL_LOGO.complete && WHEEL_LOGO.naturalWidth){
-    ctx.save();
-    ctx.beginPath(); ctx.arc(c, c, hr, 0, Math.PI * 2); ctx.clip();
-    ctx.drawImage(WHEEL_LOGO, c - hr, c - hr, hr * 2, hr * 2);
-    ctx.restore();
-  } else {
-    WHEEL_LOGO.onload = () => drawWheel(canvas, segs);
-  }
-  ctx.beginPath(); ctx.arc(c, c, hr, 0, Math.PI * 2);
-  ctx.lineWidth = 3 * dpr; ctx.strokeStyle = '#c9962d'; ctx.stroke();
+  document.getElementById('pwamodal').classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
+function closePWAModal(){
+  document.getElementById('pwamodal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function dismissPWA(){
+  document.getElementById('pwabanner').classList.remove('show');
+  localStorage.setItem('gw_pwa_dismissed','1');
+}
+function pwaTab(os){
+  document.getElementById('pwa-ios').style.display = os === 'ios' ? 'block' : 'none';
+  document.getElementById('pwa-android').style.display = os === 'android' ? 'block' : 'none';
+  document.getElementById('tab-ios').classList.toggle('active', os === 'ios');
+  document.getElementById('tab-android').classList.toggle('active', os === 'android');
+}
+document.getElementById('pwamodal').addEventListener('click', function(e){ if(e.target === this) closePWAModal(); });
 
-/* ═══ ROATA (DAILY WHEEL) ═════════════════════════════════════ */
-let wheelInfo = null, wheelRot = 0, wheelBusy = false, wheelLastResult = '';
-let goldInfo = null, goldRot = 0, wheelMode = 'daily';
-async function loadWheel(){
-  const [w, g] = await Promise.all([sb.rpc('get_wheel_status'), sb.rpc('get_gold_status')]);
-  wheelInfo = w.error ? null : w.data;
-  goldInfo = g.error ? null : g.data;
-  const dailyOn = !!(wheelInfo && wheelInfo.active), goldOn = !!(goldInfo && goldInfo.active);
-  const on = dailyOn || goldOn;
-  $('wheel-switch').style.display = dailyOn && goldOn ? 'flex' : 'none';
-  if(!goldOn) wheelMode = 'daily';
-  else if(!dailyOn) wheelMode = 'gold';
-  document.querySelectorAll('[data-tab="wheel"]').forEach(b => b.style.display = on ? '' : 'none');
-  document.querySelector('.mobilebar').classList.toggle('six', on);
-  renderWheelBanner();
-  return wheelInfo;
+/* ═══ SERVICE WORKER ═══════════════════════════════════════════ */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('/firebase-messaging-sw.js').catch(() => {});
 }
-function renderWheelBanner(){
-  const el = $('wheel-banner');
-  if((!wheelInfo || !wheelInfo.active) && goldInfo && goldInfo.active){
-    el.style.display = 'flex';
-    el.onclick = () => { showTab('wheel'); setWheelMode('gold'); };
-    el.innerHTML = `<span class="wb-icon">⭐</span><span class="wb-main"><b>Gold Wheel</b><small>Spin for <b>${nf(goldInfo.cost)} credits</b> and win bigger</small></span><span class="wb-go">Open →</span>`;
-    return;
-  }
-  el.onclick = () => showTab('wheel');
-  if(!wheelInfo || !wheelInfo.active){ el.style.display = 'none'; return; }
-  const n = wheelInfo.spins_left || 0;
-  el.style.display = 'flex';
-  el.innerHTML = `<span class="wb-icon">🎡</span><span class="wb-main"><b>Daily Wheel</b><small>${
-    n ? `You have <b>${n}</b> spin${n === 1 ? '' : 's'} waiting` :
-    !wheelInfo.logged_in ? `Create an account and get ${wheelInfo.welcome_spins ? `<b>${wheelInfo.welcome_spins} free spin${wheelInfo.welcome_spins === 1 ? '' : 's'}</b>` : 'daily spins'}` :
-    `Buy a ticket on Raffall, get ${wheelInfo.buyer_spins} spins`}</small></span><span class="wb-go">${n ? 'Spin' : 'Open'} →</span>`;
-}
-function setWheelMode(m){
-  wheelMode = m === 'gold' && goldInfo && goldInfo.active ? 'gold' : 'daily';
-  document.querySelectorAll('#wheel-switch button').forEach(b => b.classList.toggle('active', b.dataset.w === wheelMode));
-  $('daily-block').style.display = wheelMode === 'daily' ? '' : 'none';
-  $('gold-block').style.display = wheelMode === 'gold' ? '' : 'none';
-  if(wheelMode === 'gold') renderGoldTab(); else renderWheelTab(true);
-}
-async function renderWheelTab(skipLoad){
-  if(!wheelBusy && skipLoad !== true) await loadWheel();
-  if(wheelMode === 'gold' && skipLoad !== true) return setWheelMode('gold');
-  $('daily-block').style.display = ''; $('gold-block').style.display = 'none';
-  document.querySelectorAll('#wheel-switch button').forEach(b => b.classList.toggle('active', b.dataset.w === 'daily'));
-  const w = wheelInfo;
-  const canvas = $('wheel-canvas');
-  const segs = (w && w.segments) || [];
-  drawWheel(canvas, segs);
-  hideAlert('wheel-alert');
-  const how = $('wh-how');
-  if(!w || !w.active){
-    $('wh-sub').textContent = 'The wheel is resting right now. Check back soon!';
-    $('wh-status').innerHTML = ''; $('wh-actions').innerHTML = ''; $('wh-note').innerHTML = '';
-    how.innerHTML = '';
-    $('wh-history-card').style.display = 'none';
-    return renderWheelWins();
-  }
-  const sp = n => `${n} spin${n === 1 ? '' : 's'}`;
-  how.innerHTML = `<ol class="how-list">
-      <li>Buy any ticket on <a href="${RAFFALL}" target="_blank" rel="noopener">Raffall</a>.</li>
-      <li>After our daily list update (${LIST_UPDATE}) you get <b>${sp(w.buyer_spins)}</b> on the wheel. They are valid until midnight UK time.</li>
-      <li>Bought more tickets? You get new spins on the next update, every time.</li>
-    </ol>
-    ${w.welcome_spins ? `<p>🎁 Every new account gets <b>${sp(w.welcome_spins)}</b> free, once.</p>` : ''}
-    <p>Credits go straight to your wallet. For other prizes we'll contact you — or message us on Telegram @suportGiveaways.</p>
-    <p style="font-size:12px">Your Raffall <b>name</b> on your account must match the entrants list exactly, or we can't find your tickets.</p>`;
+setTimeout(initNotifBar, 500);
+initPWABanner();
 
-  const actions = $('wh-actions'), note = $('wh-note'), status = $('wh-status');
-  if(!w.logged_in){
-    $('wh-sub').innerHTML = w.welcome_spins ? `Create a free account and get <b>${sp(w.welcome_spins)}</b> on the house.` : 'Sign in to spin the wheel.';
-    status.innerHTML = '';
-    actions.innerHTML = `<button class="spin-btn" onclick="showTab('account')">Sign in or create account</button>`;
-    note.innerHTML = '';
-  } else if(!w.has_profile){
-    $('wh-sub').textContent = 'One last step before you can spin.';
-    status.innerHTML = '';
-    actions.innerHTML = `<button class="spin-btn" onclick="showTab('account')">Set your Raffall name</button>`;
-    note.innerHTML = '';
-  } else {
-    const n = w.spins_left || 0;
-    $('wh-sub').innerHTML = n ? 'Tap the button and good luck!' : (w.bought_today ? "You've used today's spins. See you tomorrow!" : 'No spins right now.');
-    status.innerHTML = `<span><b>${n}</b>spins left</span><span><b>${(me && nf(me.credits)) || 0}</b>your credits</span>`;
-    actions.innerHTML = n
-      ? `<button class="spin-btn" id="wh-spin" onclick="spinTheWheel()">SPIN THE WHEEL${n > 1 ? ` · ${n} left` : ''}</button>`
-      : `<a class="spin-btn alt" style="text-align:center;text-decoration:none" href="${RAFFALL}" target="_blank" rel="noopener">Buy a ticket on Raffall</a>`;
-    note.innerHTML = n
-      ? 'Spins from tickets expire at midnight UK time.'
-      : `Buy any ticket on Raffall and get ${sp(w.buyer_spins)} after our next update (${LIST_UPDATE}).`;
-  }
-  renderWheelHistory();
-  renderWheelWins();
-}
-function renderWheelHistory(){
-  const h = (wheelInfo && wheelInfo.history) || [];
-  const card = $('wh-history-card');
-  if(!h.length){ card.style.display = 'none'; return; }
-  card.style.display = 'block';
-  const res = x => x.kind === 'none' ? '<span style="color:var(--muted)">No win</span>'
-    : x.kind === 'credits' ? `<b style="color:var(--green)">+${nf(x.credits)} credits</b>`
-    : `<b>${esc(x.label)}</b> <span style="color:var(--muted)">· ${x.status === 'delivered' ? 'paid' : "we'll contact you"}</span>`;
-  $('wh-history').innerHTML = `<div class="table-wrap"><table><thead><tr><th>When</th><th>Result</th></tr></thead><tbody>` +
-    h.map(x => `<tr><td>${ago(x.at)}</td><td>${res(x)}</td></tr>`).join('') + '</tbody></table></div>';
-}
-async function renderWheelWins(){
-  const { data, error } = await sb.rpc('wheel_recent_wins');
-  const box = $('wh-wins');
-  if(error || !data || !data.length){ box.innerHTML = '<div class="empty">No wheel wins yet — be the first!</div>'; return; }
-  box.innerHTML = data.map(x => `<div class="win-item">
-      <div class="av">${esc(String(x.username || '?').slice(0,1).toUpperCase())}</div>
-      <div class="main"><div class="name">${esc(x.username)}</div><div class="sub">Daily Wheel · ${ago(x.at)}</div></div>
-      <div class="prize">${esc(x.label)}</div>
-    </div>`).join('');
-}
-async function spinTheWheel(){
-  if(wheelBusy || spinning || !wheelInfo) return;
-  wheelBusy = true; spinning = true;
-  hideAlert('wheel-alert');
-  $('wh-result').innerHTML = '';
-  const btn = $('wh-spin'); if(btn) btn.disabled = true;
-  const { data, error } = await sb.rpc('spin_wheel');
-  if(error){
-    wheelBusy = false; spinning = false;
-    showAlert('wheel-alert', 'error', errText(error));
-    return renderWheelTab();
-  }
-  const segs = wheelInfo.segments || [];
-  const canvas = $('wheel-canvas');
-  let idx = segs.findIndex(s => s.id === data.segment_id);
-  const n = segs.length;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(idx >= 0 && n){
-    const step = 360 / n;
-    const jitter = (Math.random() - .5) * step * 0.6;
-    const target = ((360 - (idx + .5) * step + jitter) % 360 + 360) % 360;
-    const cur = ((wheelRot % 360) + 360) % 360;
-    let delta = target - cur; if(delta < 0) delta += 360;
-    wheelRot += (reduce ? 360 : 360 * 6) + delta;
-    canvas.style.transition = `transform ${reduce ? 0.8 : 5.2}s cubic-bezier(.12,.67,.12,1)`;
-    canvas.style.transform = `rotate(${wheelRot}deg)`;
-  }
-  setTimeout(() => finishWheel(data), idx >= 0 ? (reduce ? 900 : 5400) : 300);
-}
-function finishWheel(r){
-  wheelBusy = false; spinning = false;
-  if(me){ me.credits = r.balance; renderChip(); }
-  if(r.kind === 'credits'){
-    $('wh-result').innerHTML = `<div class="result win"><small>Daily Wheel</small>
-      <div class="big">🏆 You won ${nf(r.credits)} credits!</div>
-      <p>They're already in your wallet. New balance: <b>${nf(r.balance)}</b>.</p></div>`;
-    confetti();
-  } else if(r.kind === 'manual'){
-    $('wh-result').innerHTML = `<div class="result win"><small>Daily Wheel</small>
-      <div class="big">🏆 You won ${esc(r.label)}!</div>
-      <p>We'll contact you to arrange your prize. You can also reach us on Telegram @suportGiveaways.</p></div>`;
-    confetti();
-  } else {
-    $('wh-result').innerHTML = `<div class="result lose"><small>Daily Wheel</small>
-      <div class="big" style="font-size:28px">No win this time</div>
-      <p>${r.spins_left ? `You still have ${r.spins_left} spin${r.spins_left === 1 ? '' : 's'} — go again!` : 'Buy a ticket on Raffall for more spins.'}</p></div>`;
-  }
-  renderWheelTab();
-}
-
-/* ═══ GOLD WHEEL (doar cu credite) ═════════════════════════════ */
-async function renderGoldTab(){
-  if(!wheelBusy) await loadWheel();
-  const g = goldInfo;
-  drawWheel($('gold-canvas'), (g && g.segments) || []);
-  hideAlert('gold-alert');
-  const actions = $('gw-actions'), note = $('gw-note'), status = $('gw-status'), sub = $('gw-sub');
-  if(!g || !g.active){
-    sub.textContent = 'The Gold Wheel is resting right now. Check back soon!';
-    status.innerHTML = ''; actions.innerHTML = ''; note.innerHTML = ''; $('gw-how').innerHTML = '';
-    return renderGoldWins();
-  }
-  const cost = nf(g.cost), lim = g.daily_limit || 0;
-  $('gw-how').innerHTML = `<ol class="how-list">
-      <li>Each spin costs <b>${cost} credits</b> from your wallet.</li>
-      <li>The prize is picked the moment you spin. Credits you win go straight to your wallet.</li>
-      ${lim ? `<li>You can spin up to <b>${lim} times a day</b>. The count resets at midnight UK time.</li>` : ''}
-    </ol>
-    <p>No credits? Win them on the Daily Wheel or in Play. For other prizes we'll contact you, or message us on Telegram @suportGiveaways.</p>`;
-  if(!g.logged_in){
-    sub.textContent = 'Sign in to spin the Gold Wheel.';
-    status.innerHTML = '';
-    actions.innerHTML = `<button class="spin-btn" onclick="showTab('account')">Sign in or create account</button>`;
-    note.innerHTML = '';
-  } else if(!g.has_profile){
-    sub.textContent = 'One last step before you can spin.';
-    status.innerHTML = '';
-    actions.innerHTML = `<button class="spin-btn" onclick="showTab('account')">Set your Raffall name</button>`;
-    note.innerHTML = '';
-  } else {
-    const credits = g.credits || 0, used = g.spins_today || 0;
-    const limitHit = lim && used >= lim, poor = credits < g.cost;
-    sub.innerHTML = limitHit ? "You've reached today's limit. See you tomorrow!" : poor ? 'Not enough credits for a spin right now.' : 'Bigger prizes. Every spin costs credits.';
-    status.innerHTML = `<span><b>${nf(credits)}</b>your credits</span><span><b>${lim ? `${used} / ${lim}` : used}</b>spins today</span>`;
-    actions.innerHTML = `<button class="spin-btn" id="gw-spin" onclick="spinGold()" ${limitHit || poor ? 'disabled' : ''}>⭐ SPIN FOR ${cost} CREDITS</button>`;
-    note.innerHTML = limitHit ? 'The daily count resets at midnight UK time.'
-      : poor ? `You need ${cost} credits. Win some on the <a href="#" onclick="setWheelMode('daily');return false">Daily Wheel</a> or in <a href="#" onclick="showTab('play');return false">Play</a>.`
-      : '';
-  }
-  renderGoldWins();
-}
-async function renderGoldWins(){
-  const { data, error } = await sb.rpc('gold_recent_wins');
-  const box = $('gw-wins');
-  if(error || !data || !data.length){ box.innerHTML = '<div class="empty">No Gold Wheel wins yet — be the first!</div>'; return; }
-  box.innerHTML = data.map(x => `<div class="win-item">
-      <div class="av">${esc(String(x.username || '?').slice(0,1).toUpperCase())}</div>
-      <div class="main"><div class="name">${esc(x.username)}</div><div class="sub">Gold Wheel · ${ago(x.at)}</div></div>
-      <div class="prize">${esc(x.label)}</div>
-    </div>`).join('');
-}
-async function spinGold(){
-  if(wheelBusy || spinning || !goldInfo) return;
-  wheelBusy = true; spinning = true;
-  hideAlert('gold-alert');
-  $('gw-result').innerHTML = '';
-  const btn = $('gw-spin'); if(btn) btn.disabled = true;
-  const { data, error } = await sb.rpc('spin_gold');
-  if(error){
-    wheelBusy = false; spinning = false;
-    showAlert('gold-alert', 'error', errText(error));
-    return renderGoldTab();
-  }
-  if(me){ me.credits = data.balance; renderChip(); }
-  const segs = goldInfo.segments || [];
-  const canvas = $('gold-canvas');
-  const idx = segs.findIndex(s => s.id === data.segment_id);
-  const n = segs.length;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(idx >= 0 && n){
-    const step = 360 / n;
-    const jitter = (Math.random() - .5) * step * 0.6;
-    const target = ((360 - (idx + .5) * step + jitter) % 360 + 360) % 360;
-    const cur = ((goldRot % 360) + 360) % 360;
-    let delta = target - cur; if(delta < 0) delta += 360;
-    goldRot += (reduce ? 360 : 360 * 6) + delta;
-    canvas.style.transition = `transform ${reduce ? 0.8 : 5.2}s cubic-bezier(.12,.67,.12,1)`;
-    canvas.style.transform = `rotate(${goldRot}deg)`;
-  }
-  setTimeout(() => finishGold(data), idx >= 0 ? (reduce ? 900 : 5400) : 300);
-}
-function finishGold(r){
-  wheelBusy = false; spinning = false;
-  if(me){ me.credits = r.balance; renderChip(); }
-  if(r.kind === 'credits'){
-    $('gw-result').innerHTML = `<div class="result win"><small>Gold Wheel</small>
-      <div class="big">🏆 You won ${nf(r.credits)} credits!</div>
-      <p>They're already in your wallet. New balance: <b>${nf(r.balance)}</b>.</p></div>`;
-    confetti();
-  } else if(r.kind === 'manual'){
-    $('gw-result').innerHTML = `<div class="result win"><small>Gold Wheel</small>
-      <div class="big">🏆 You won ${esc(r.label)}!</div>
-      <p>We'll contact you to arrange your prize. You can also reach us on Telegram @suportGiveaways.</p></div>`;
-    confetti();
-  } else {
-    $('gw-result').innerHTML = `<div class="result lose"><small>Gold Wheel</small>
-      <div class="big" style="font-size:28px">No win this time</div>
-      <p>Balance: <b>${nf(r.balance)}</b> credits.</p></div>`;
-  }
-  renderGoldTab();
-}
-
-/* ═══ PORNIRE ══════════════════════════════════════════════════ */
-sb.auth.onAuthStateChange(async (event) => {
-  if(event === 'PASSWORD_RECOVERY'){
-    document.querySelectorAll('#sec-account .card').forEach(c => c.style.display = 'none');
-    $('newpass-card').style.display = 'block';
-    showTab('account');
-    $('newpass-card').style.display = 'block';
-    return;
-  }
-  if(handlingConfirm) return;
-  if(event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_UPDATED'){
-    // amânat: nu apelăm Supabase direct din callback
-    setTimeout(async () => {
-      if($('newpass-card').style.display === 'block') return;
-      await refreshUser();
-      await loadWheel();
-      if(document.querySelector('#sec-wheel.active')) renderWheelTab();
-      if(event === 'SIGNED_IN'){
-        if(!me) showTab('account');
-        else if(document.querySelector('#sec-account.active')) showTab(current ? 'play' : 'wallet');
-      }
-      if(current) renderPlayState();
-    }, 0);
-  }
-});
-(async () => {
-  if(FROM_CONFIRM){
-    const { data } = await sb.auth.getSession();          // așteaptă procesarea linkului
-    const email = data.session ? data.session.user.email : '';
-    await sb.auth.signOut({ scope: 'local' });             // nu rămâne logat din link
-    history.replaceState(null, '', location.pathname);
-    handlingConfirm = false;
-    await refreshUser();
-    await loadComps();
-    authMode('in');
-    if(email) $('a-email').value = email;
-    showTab('account');
-    showAlert('auth-alert','success','✅ Your email is confirmed. Sign in to finish setting up your account.');
-    $('a-pass').focus();
-    return;
-  }
-  if(LINK_ERROR){
-    history.replaceState(null, '', location.pathname);
-    await refreshUser();
-    await loadComps();
-    showTab('account');
-    showAlert('auth-alert','error','This link has expired or was already used. Sign in — or, if you never finished signing up, create your account again.');
-    return;
-  }
-  await refreshUser();
-  await Promise.all([loadComps(), loadWheel()]);
-  if(DEEP_COMP && comps.some(c => c.id === DEEP_COMP)) openComp(DEEP_COMP);
-  const wantTab = new URLSearchParams(location.search).get('tab');
-  if(session && !me) showTab('account');
-  else if(wantTab === 'wheel') showTab('wheel');
-  else if(wantTab === 'gold'){ showTab('wheel'); setWheelMode('gold'); }
-  else if(wantTab === 'wallet' || wantTab === 'account') showTab(me ? 'wallet' : 'account');
-  else if(wantTab === 'prizes' || wantTab === 'winners') showTab(wantTab);
-  showUnsub();
-})();
-
-/* ═══ DEZABONARE DE LA EMAILURI (linkul din email: ?unsub=ID.SEMNĂTURĂ) ═══ */
-function showUnsub(){
-  const raw = new URLSearchParams(location.search).get('unsub');
-  const m = raw && raw.match(/^([0-9a-f-]{36})\.([0-9a-f]{40})$/i);
-  if(!m) return;
-  const box = $('unsub-card');
-  box.style.display = 'block';
-  box.innerHTML = `<div class="card-title" style="font-size:22px">Email alerts</div>
-    <div class="card-sub">Stop getting emails from Giveaways Community? You can turn them back on any time in your account.</div>
-    <div id="unsub-alert" class="alert"></div>
-    <button class="btn btn-gold" id="unsub-btn" style="margin-top:12px">Unsubscribe from emails</button>`;
-  showTab('play');
-  $('unsub-btn').onclick = async () => {
-    $('unsub-btn').disabled = true;
-    try{
-      const r = await fetch(SUPABASE_URL + '/functions/v1/email-unsubscribe', {
-        method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ u: m[1], t: m[2] })
-      });
-      const j = await r.json().catch(() => ({}));
-      if(!r.ok || !j.ok) throw new Error(j.error || 'failed');
-      $('unsub-btn').style.display = 'none';
-      showAlert('unsub-alert','success','Done. You won\'t get any more emails from us.');
-      if(me) me.email_alerts = false;
-    }catch(e){
-      $('unsub-btn').disabled = false;
-      showAlert('unsub-alert','error', e.message === 'invalid_link'
-        ? 'This link is not valid. Turn off email alerts from your account instead.'
-        : 'Something went wrong. Please try again.');
-    }
-  };
-}
 </script>
 
 <!-- ═══ PULL-TO-REFRESH (doar în aplicația instalată / PWA) ═══════
